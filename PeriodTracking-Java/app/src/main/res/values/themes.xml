@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PeriodTracking" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorPrimaryContainer">@color/fertile</item>
+        <item name="colorOnPrimaryContainer">@color/text</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/on_accent</item>
+        <item name="colorSecondaryContainer">@color/fertile</item>
+        <item name="colorOnSecondaryContainer">@color/text</item>
+        <item name="colorError">@color/danger</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorSurface">@color/bg</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="colorOutline">@color/border</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_raised</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_raised</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="materialCardViewStyle">@style/Widget.PeriodTracking.Card</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+        <item name="contentPadding">@dimen/space_lg</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">@dimen/font_body</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">999dp</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.Chip.Input" parent="Widget.Material3.Chip.Input">
+        <item name="chipBackgroundColor">@color/surface_raised</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">@dimen/font_body</item>
+        <item name="closeIconTint">@color/text_muted</item>
+        <item name="chipCornerRadius">999dp</item>
+        <item name="android:checkable">false</item>
+    </style>
+
+    <style name="TextAppearance.PeriodTracking.Section" parent="">
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textSize">@dimen/font_small</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.SectionTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/space_md</item>
+        <item name="android:textAppearance">@style/TextAppearance.PeriodTracking.Section</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.Body" parent="">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">@dimen/font_body</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.Muted" parent="">
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">@dimen/font_small</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.CardItem" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/space_lg</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.Button.Danger" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/danger</item>
+        <item name="strokeColor">@color/danger</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/text</item>
+        <item name="strokeColor">@color/accent</item>
+    </style>
+
+    <style name="Widget.PeriodTracking.StepButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:textSize">@dimen/font_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

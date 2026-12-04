@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:defaultFocusHighlightEnabled="false"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_lg">
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_lg"
+            android:background="@drawable/bg_status"
+            android:gravity="center"
+            android:padding="@dimen/space_lg"
+            android:textColor="@color/on_accent"
+            android:textSize="@dimen/font_title"
+            android:textStyle="bold" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_md"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageButton
+                        android:id="@+id/prev_month"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/prev_month"
+                        android:src="@drawable/ic_chevron_left" />
+
+                    <LinearLayout
+                        android:id="@+id/month_title_wrap"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/month_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text"
+                            android:textSize="@dimen/font_title"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/today_link"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/today"
+                            android:textColor="@color/accent"
+                            android:textSize="@dimen/font_small" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/next_month"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/next_month"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <com.arismggr.periodtracking.ui.CalendarMonthView
+                    android:id="@+id/calendar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ChipGroup is used as a wrapping row for the legend items. -->
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            app:chipSpacingHorizontal="@dimen/space_lg"
+            app:chipSpacingVertical="@dimen/space_sm">
+
+            <TextView
+                style="@style/Widget.PeriodTracking.Muted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/space_xs"
+                android:gravity="center_vertical"
+                android:text="@string/legend_period"
+                app:drawableStartCompat="@drawable/swatch_period" />
+
+            <TextView
+                style="@style/Widget.PeriodTracking.Muted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/space_xs"
+                android:gravity="center_vertical"
+                android:text="@string/legend_predicted"
+                app:drawableStartCompat="@drawable/swatch_predicted" />
+
+            <TextView
+                style="@style/Widget.PeriodTracking.Muted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/space_xs"
+                android:gravity="center_vertical"
+                android:text="@string/legend_fertile"
+                app:drawableStartCompat="@drawable/swatch_fertile" />
+
+            <TextView
+                style="@style/Widget.PeriodTracking.Muted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/space_xs"
+                android:gravity="center_vertical"
+                android:text="@string/legend_note"
+                app:drawableStartCompat="@drawable/swatch_note" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            style="@style/Widget.PeriodTracking.Muted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:gravity="center"
+            android:text="@string/tap_to_edit" />
+    </LinearLayout>
+</ScrollView>

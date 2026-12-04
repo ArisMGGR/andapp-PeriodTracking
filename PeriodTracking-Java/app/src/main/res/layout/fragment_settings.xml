@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:defaultFocusHighlightEnabled="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_lg"
+        android:paddingBottom="48dp">
+
+        <!-- Reminders -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.SectionTitle"
+                    android:text="@string/reminders" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/reminder_switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reminder_enabled"
+                    android:textColor="@color/text"
+                    android:textSize="@dimen/font_body" />
+
+                <TextView
+                    android:id="@+id/notifications_denied"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:text="@string/notifications_denied"
+                    android:textColor="@color/danger"
+                    android:textSize="@dimen/font_small"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/reminder_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/Widget.PeriodTracking.Body"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/reminder_days_before" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/days_minus"
+                            style="@style/Widget.PeriodTracking.StepButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="−" />
+
+                        <TextView
+                            android:id="@+id/days_value"
+                            style="@style/Widget.PeriodTracking.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:minWidth="64dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/days_plus"
+                            style="@style/Widget.PeriodTracking.StepButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="+" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/Widget.PeriodTracking.Body"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/reminder_time" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/hour_minus"
+                            style="@style/Widget.PeriodTracking.StepButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="−" />
+
+                        <TextView
+                            android:id="@+id/hour_value"
+                            style="@style/Widget.PeriodTracking.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:minWidth="64dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/hour_plus"
+                            style="@style/Widget.PeriodTracking.StepButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="+" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Security -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.SectionTitle"
+                    android:text="@string/security" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/lock_switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lock_enabled"
+                    android:textColor="@color/text"
+                    android:textSize="@dimen/font_body" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Language -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.SectionTitle"
+                    android:text="@string/language" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/language_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Custom tags -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.SectionTitle"
+                    android:text="@string/custom_tags" />
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_sm"
+                    android:text="@string/custom_symptoms" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/custom_symptom_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <include
+                    android:id="@+id/custom_symptom_input"
+                    layout="@layout/item_tag_input" />
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:layout_marginBottom="@dimen/space_sm"
+                    android:text="@string/custom_moods" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/custom_mood_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <include
+                    android:id="@+id/custom_mood_input"
+                    layout="@layout/item_tag_input" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Backup -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.SectionTitle"
+                    android:text="@string/backup" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/export_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/export_data" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/import_button"
+                    style="@style/Widget.PeriodTracking.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/import_data" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/delete_all_button"
+                    style="@style/Widget.PeriodTracking.Button.Danger"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:text="@string/delete_all" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/Widget.PeriodTracking.Muted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/about" />
+    </LinearLayout>
+</ScrollView>

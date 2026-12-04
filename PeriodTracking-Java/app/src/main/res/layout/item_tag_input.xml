@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A field for creating a new custom tag. -->
+<EditText xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/space_xs"
+    android:background="@drawable/bg_tag_input"
+    android:hint="@string/new_tag_placeholder"
+    android:imeOptions="actionDone"
+    android:importantForAutofill="no"
+    android:inputType="textCapSentences"
+    android:maxLength="30"
+    android:minWidth="140dp"
+    android:paddingHorizontal="@dimen/space_md"
+    android:paddingVertical="@dimen/space_sm"
+    android:textColor="@color/text"
+    android:textColorHint="@color/text_muted"
+    android:textSize="@dimen/font_body" />

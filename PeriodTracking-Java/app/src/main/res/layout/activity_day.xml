@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:titleTextAppearance="@style/TextAppearance.Material3.TitleMedium"
+        app:titleTextColor="@color/text" />
+
+    <ScrollView
+    android:defaultFocusHighlightEnabled="false"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_lg"
+            android:paddingBottom="48dp">
+
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.PeriodTracking.SectionTitle"
+                        android:text="@string/period" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/period_switch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/had_period"
+                        android:textColor="@color/text"
+                        android:textSize="@dimen/font_body" />
+
+                    <LinearLayout
+                        android:id="@+id/flow_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_lg"
+                            android:layout_marginBottom="@dimen/space_sm"
+                            android:text="@string/flow"
+                            android:textColor="@color/text_muted"
+                            android:textSize="@dimen/font_body" />
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/flow_group"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.PeriodTracking.SectionTitle"
+                        android:text="@string/symptoms" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/symptom_group"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <include
+                        android:id="@+id/symptom_input"
+                        layout="@layout/item_tag_input" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.PeriodTracking.SectionTitle"
+                        android:text="@string/mood" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/mood_group"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <include
+                        android:id="@+id/mood_input"
+                        layout="@layout/item_tag_input" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.PeriodTracking.SectionTitle"
+                        android:text="@string/note" />
+
+                    <EditText
+                        android:id="@+id/note_input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_note"
+                        android:gravity="top|start"
+                        android:hint="@string/note_placeholder"
+                        android:importantForAutofill="no"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:minHeight="120dp"
+                        android:padding="@dimen/space_md"
+                        android:textColor="@color/text"
+                        android:textColorHint="@color/text_muted"
+                        android:textSize="@dimen/font_body" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/clear_button"
+                style="@style/Widget.PeriodTracking.Button.Danger"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/clear_day" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

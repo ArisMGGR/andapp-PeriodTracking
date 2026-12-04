@@ -1,0 +1,297 @@
+package com.arismggr.periodtracking.ui;
+
+import android.Manifest;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.arismggr.periodtracking.R;
+import com.arismggr.periodtracking.data.Backup;
+import com.arismggr.periodtracking.data.Dates;
+import com.arismggr.periodtracking.data.Settings;
+import com.arismggr.periodtracking.data.TagKind;
+import com.arismggr.periodtracking.service.Reminders;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.materialswitch.MaterialSwitch;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+
+public class SettingsFragment extends StoreFragment {
+    private static final String TAG = "Settings";
+    /** Backups are small; anything far bigger is not one of ours. */
+    private static final int MAX_BACKUP_BYTES = 20 * 1024 * 1024;
+
+    private View root;
+    private boolean notificationsDenied;
+
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                notificationsDenied = !granted;
+                // Granted: reminders on. Refused: off (after an import or delete-all they may have been turned on).
+                store().updateSettings(s -> s.reminderEnabled = granted);
+                refresh();
+            });
+
+    private final ActivityResultLauncher<String> exportLauncher =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"), uri -> {
+                if (uri != null) writeBackup(uri);
+            });
+
+    private final ActivityResultLauncher<String[]> importLauncher =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri != null) readBackup(uri);
+            });
+
+    public SettingsFragment() {
+        super(R.layout.fragment_settings);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        root = view;
+        stepper(R.id.days_minus, -1, true);
+        stepper(R.id.days_plus, 1, true);
+        stepper(R.id.hour_minus, -1, false);
+        stepper(R.id.hour_plus, 1, false);
+        Ui.onSubmit(view.findViewById(R.id.custom_symptom_input), label -> store().addCustomTag(TagKind.SYMPTOM, label));
+        Ui.onSubmit(view.findViewById(R.id.custom_mood_input), label -> store().addCustomTag(TagKind.MOOD, label));
+        view.findViewById(R.id.export_button).setOnClickListener(v ->
+                exportLauncher.launch("period-tracking-backup-" + Dates.todayKey() + ".json"));
+        view.findViewById(R.id.import_button).setOnClickListener(v -> confirmImport());
+        view.findViewById(R.id.delete_all_button).setOnClickListener(v -> confirmDeleteAll());
+        refresh();
+    }
+
+    private void stepper(int buttonId, int delta, boolean days) {
+        root.findViewById(buttonId).setOnClickListener(v -> store().updateSettings(s -> {
+            if (days) s.reminderDaysBefore = Math.max(0, Math.min(7, s.reminderDaysBefore + delta));
+            else s.reminderHour = Math.max(0, Math.min(23, s.reminderHour + delta));
+        }));
+    }
+
+    @Override
+    protected void refresh() {
+        Settings s = store().settings();
+
+        MaterialSwitch reminder = root.findViewById(R.id.reminder_switch);
+        reminder.setOnCheckedChangeListener(null);
+        reminder.setChecked(s.reminderEnabled);
+        reminder.setOnCheckedChangeListener((b, on) -> toggleReminder(on));
+        root.findViewById(R.id.notifications_denied).setVisibility(notificationsDenied ? View.VISIBLE : View.GONE);
+        root.findViewById(R.id.reminder_options).setVisibility(s.reminderEnabled ? View.VISIBLE : View.GONE);
+        ((TextView) root.findViewById(R.id.days_value)).setText(String.valueOf(s.reminderDaysBefore));
+        ((TextView) root.findViewById(R.id.hour_value)).setText(String.format(java.util.Locale.ROOT, "%02d:00", s.reminderHour));
+        root.findViewById(R.id.days_minus).setEnabled(s.reminderDaysBefore > 0);
+        root.findViewById(R.id.days_plus).setEnabled(s.reminderDaysBefore < 7);
+        root.findViewById(R.id.hour_minus).setEnabled(s.reminderHour > 0);
+        root.findViewById(R.id.hour_plus).setEnabled(s.reminderHour < 23);
+
+        MaterialSwitch lock = root.findViewById(R.id.lock_switch);
+        lock.setOnCheckedChangeListener(null);
+        lock.setChecked(s.lockEnabled);
+        lock.setOnCheckedChangeListener((b, on) -> toggleLock(on));
+
+        ChipGroup languages = root.findViewById(R.id.language_group);
+        languages.removeAllViews();
+        String[][] options = {
+                {Settings.LANGUAGE_SYSTEM, getString(R.string.language_system)},
+                {Settings.LANGUAGE_EN, getString(R.string.language_en)},
+                {Settings.LANGUAGE_EL, getString(R.string.language_el)},
+        };
+        for (String[] option : options) {
+            Chip chip = Ui.choiceChip(languages, option[1], option[0].equals(s.language));
+            chip.setOnClickListener(v -> setLanguage(option[0]));
+            languages.addView(chip);
+        }
+
+        renderCustomTags(R.id.custom_symptom_group, TagKind.SYMPTOM, s);
+        renderCustomTags(R.id.custom_mood_group, TagKind.MOOD, s);
+    }
+
+    private void renderCustomTags(int groupId, TagKind kind, Settings s) {
+        ChipGroup group = root.findViewById(groupId);
+        group.removeAllViews();
+        for (Settings.CustomTag tag : s.customTags(kind)) {
+            Chip chip = Ui.removableChip(group, tag.label);
+            chip.setCloseIconContentDescription(getString(R.string.delete) + " " + tag.label);
+            View.OnClickListener remove = v -> new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.delete)
+                    .setMessage(getString(R.string.delete_tag_confirm, tag.label))
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.delete, (d, w) -> store().removeCustomTag(kind, tag.id))
+                    .show();
+            chip.setOnClickListener(remove);
+            chip.setOnCloseIconClickListener(remove);
+            group.addView(chip);
+        }
+    }
+
+    // ----- Reminders -----
+
+    private void toggleReminder(boolean on) {
+        if (on) {
+            Context c = requireContext();
+            if (Build.VERSION.SDK_INT >= 33 && !Reminders.canNotify(c)) {
+                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+                refresh(); // the switch stays off until permission is granted
+                return;
+            }
+            if (!Reminders.canNotify(c)) {
+                notificationsDenied = true;
+                refresh();
+                return;
+            }
+            notificationsDenied = false;
+        }
+        store().updateSettings(s -> s.reminderEnabled = on);
+        refresh();
+    }
+
+    /**
+     * Import and delete-all replace the settings, which can turn reminders back on: ask for the
+     * notification permission as at launch, and turn reminders off if it is not allowed.
+     */
+    private void recheckReminder() {
+        Context c = requireContext();
+        if (!store().settings().reminderEnabled || Reminders.canNotify(c)) return;
+        if (Build.VERSION.SDK_INT >= 33) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        } else {
+            notificationsDenied = true;
+            store().updateSettings(s -> s.reminderEnabled = false);
+        }
+    }
+
+    // ----- Lock -----
+
+    private void toggleLock(boolean on) {
+        if (!on) {
+            store().updateSettings(s -> s.lockEnabled = false);
+            return;
+        }
+        refresh(); // the switch stays off until the user has unlocked once
+        if (!AppLock.canLock(requireContext())) {
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.security)
+                    .setMessage(R.string.lock_unavailable)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            return;
+        }
+        // Confirm the user can actually unlock before turning the lock on.
+        AppLock.authenticate(this, () -> store().updateSettings(s -> s.lockEnabled = true));
+    }
+
+    // ----- Language -----
+
+    private void setLanguage(String language) {
+        store().updateSettings(s -> s.language = language);
+        LocaleHelper.apply(language); // recreates the screen in the new language
+    }
+
+    // ----- Backup -----
+
+    private void message(int title, String text) {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(title)
+                .setMessage(text)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    private void writeBackup(Uri uri) {
+        String json = Backup.serialize(store().entries(), store().settings(), Instant.now());
+        try (OutputStream out = requireContext().getContentResolver().openOutputStream(uri, "wt")) {
+            if (out == null) throw new IOException("No output stream");
+            out.write(json.getBytes(StandardCharsets.UTF_8));
+            Toast.makeText(requireContext(), R.string.export_done, Toast.LENGTH_SHORT).show();
+        } catch (IOException | SecurityException e) {
+            Log.e(TAG, "Export failed", e);
+            message(R.string.backup, getString(R.string.export_failed));
+        }
+    }
+
+    private void confirmImport() {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.import_data)
+                .setMessage(R.string.import_confirm)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.import_data, (d, w) ->
+                        importLauncher.launch(new String[]{"application/json", "text/plain", "application/octet-stream"}))
+                .show();
+    }
+
+    private void readBackup(Uri uri) {
+        Backup.Data data;
+        try {
+            data = Backup.parse(readText(uri));
+        } catch (Backup.BackupException e) {
+            message(R.string.backup, getString("newerVersion".equals(e.reason) ? R.string.import_newer : R.string.import_failed));
+            return;
+        } catch (IOException | SecurityException e) {
+            Log.e(TAG, "Import failed", e);
+            message(R.string.backup, getString(R.string.import_failed));
+            return;
+        }
+        // Keep this phone's lock setting: a backup from another phone shouldn't lock or unlock this one.
+        data.settings.lockEnabled = store().settings().lockEnabled;
+        String oldLanguage = store().settings().language;
+        store().replaceAll(data.entries, data.settings);
+        recheckReminder();
+
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.backup)
+                .setMessage(getResources().getQuantityString(R.plurals.import_done, data.entries.size(), data.entries.size()))
+                .setPositiveButton(android.R.string.ok, null)
+                .setOnDismissListener(d -> {
+                    if (!oldLanguage.equals(data.settings.language)) LocaleHelper.apply(data.settings.language);
+                })
+                .show();
+    }
+
+    private String readText(Uri uri) throws IOException {
+        try (InputStream in = requireContext().getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new IOException("No input stream");
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int n;
+            while ((n = in.read(chunk)) != -1) {
+                buffer.write(chunk, 0, n);
+                if (buffer.size() > MAX_BACKUP_BYTES) throw new IOException("File too large");
+            }
+            return buffer.toString(StandardCharsets.UTF_8.name());
+        }
+    }
+
+    private void confirmDeleteAll() {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.delete_all)
+                .setMessage(R.string.delete_all_confirm)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, (d, w) -> {
+                    String oldLanguage = store().settings().language;
+                    store().deleteAll();
+                    recheckReminder();
+                    if (!Settings.LANGUAGE_SYSTEM.equals(oldLanguage)) LocaleHelper.apply(Settings.LANGUAGE_SYSTEM);
+                })
+                .show();
+    }
+}

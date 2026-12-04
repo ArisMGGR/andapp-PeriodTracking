@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Period Tracking</string>
+    <string name="tab_calendar">Calendar</string>
+    <string name="tab_stats">Stats</string>
+    <string name="tab_settings">Settings</string>
+
+    <string-array name="months">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
+    <string-array name="weekdays_long">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
+    </string-array>
+    <string name="today">Today</string>
+    <string name="prev_month">Previous month</string>
+    <string name="next_month">Next month</string>
+
+    <!-- Calendar -->
+    <string name="legend_period">Period</string>
+    <string name="legend_predicted">Predicted</string>
+    <string name="legend_fertile">Fertile</string>
+    <string name="legend_note">Note</string>
+    <string name="next_period_in">Next period in %1$d days</string>
+    <string name="next_period_tomorrow">Next period tomorrow</string>
+    <string name="next_period_today">Period expected today</string>
+    <plurals name="period_late">
+        <item quantity="one">Period expected — %1$d day late</item>
+        <item quantity="other">Period expected — %1$d days late</item>
+    </plurals>
+    <string name="cycle_day">Cycle day %1$d</string>
+    <string name="period_day">Period day %1$d</string>
+    <string name="no_data">Tap a day to log your period</string>
+    <string name="tap_to_edit">Tap a day to add details</string>
+
+    <!-- Day editor -->
+    <string name="period">Period</string>
+    <string name="had_period">I had my period</string>
+    <string name="flow">Flow</string>
+    <string name="flow_light">Light</string>
+    <string name="flow_medium">Medium</string>
+    <string name="flow_heavy">Heavy</string>
+    <string name="symptoms">Symptoms</string>
+    <string name="mood">Mood</string>
+    <string name="note">Note</string>
+    <string name="note_placeholder">Write anything about this day…</string>
+    <string name="clear_day">Clear day</string>
+    <string name="clear_day_confirm">Remove everything logged for this day?</string>
+    <string name="cancel">Cancel</string>
+    <string name="remove">Remove</string>
+    <string name="new_tag_placeholder">+ New tag</string>
+
+    <string name="symptom_cramps">Cramps</string>
+    <string name="symptom_headache">Headache</string>
+    <string name="symptom_bloating">Bloating</string>
+    <string name="symptom_acne">Acne</string>
+    <string name="symptom_tender_breasts">Tender breasts</string>
+    <string name="symptom_back_pain">Back pain</string>
+    <string name="symptom_fatigue">Fatigue</string>
+    <string name="symptom_nausea">Nausea</string>
+    <string name="mood_happy">Happy</string>
+    <string name="mood_calm">Calm</string>
+    <string name="mood_sad">Sad</string>
+    <string name="mood_irritable">Irritable</string>
+    <string name="mood_anxious">Anxious</string>
+    <string name="mood_energetic">Energetic</string>
+
+    <!-- Stats -->
+    <string name="next_period">Next period</string>
+    <string name="avg_cycle">Average cycle</string>
+    <string name="avg_period">Average period</string>
+    <plurals name="days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="cycles_logged">Periods logged</string>
+    <string name="history">Cycle history</string>
+    <string name="history_empty">Log at least two periods to see your cycle history.</string>
+    <string name="defaults_note">Predictions use a 28-day cycle until you log two periods 15–60 days apart.</string>
+    <string name="started">Started %1$s</string>
+    <plurals name="cycle_length">
+        <item quantity="one">Cycle %1$d day</item>
+        <item quantity="other">Cycle %1$d days</item>
+    </plurals>
+    <plurals name="period_length">
+        <item quantity="one">Period %1$d day</item>
+        <item quantity="other">Period %1$d days</item>
+    </plurals>
+    <string name="top_symptoms">Most common symptoms</string>
+    <string name="none_yet">None logged yet</string>
+    <string name="disclaimer">Predictions are estimates and are not suitable for contraception or medical decisions.</string>
+
+    <!-- Settings -->
+    <string name="reminders">Reminders</string>
+    <string name="reminder_enabled">Remind me before my period</string>
+    <string name="reminder_days_before">Days before</string>
+    <string name="reminder_time">Time</string>
+    <string name="notifications_denied">Notifications are turned off for this app. Allow them in Android settings.</string>
+    <string name="security">Security</string>
+    <string name="lock_enabled">Lock with fingerprint / PIN</string>
+    <string name="lock_unavailable">Set up a screen lock or fingerprint on your phone first.</string>
+    <string name="lock_prompt">Unlock Period Tracking</string>
+    <string name="language">Language</string>
+    <string name="language_system">Phone language</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_el" translatable="false">Ελληνικά</string>
+    <string name="custom_tags">Custom tags</string>
+    <string name="custom_symptoms">Custom symptoms</string>
+    <string name="custom_moods">Custom moods</string>
+    <string name="delete_tag_confirm">Delete the tag \"%1$s\"? It will be removed from all days.</string>
+    <string name="backup">Backup</string>
+    <string name="export_data">Export backup</string>
+    <string name="import_data">Import backup</string>
+    <string name="import_confirm">Importing replaces all data in the app with the backup. Continue?</string>
+    <plurals name="import_done">
+        <item quantity="one">Backup imported: %1$d day.</item>
+        <item quantity="other">Backup imported: %1$d days.</item>
+    </plurals>
+    <string name="import_failed">This file is not a Period Tracking backup.</string>
+    <string name="import_newer">This backup was made by a newer version of the app.</string>
+    <string name="export_done">Backup saved.</string>
+    <string name="export_failed">Could not export the backup.</string>
+    <string name="delete_all">Delete all data</string>
+    <string name="delete_all_confirm">Permanently delete all logged days and settings? This cannot be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="about">Your data is stored only on this phone.</string>
+
+    <!-- Lock screen -->
+    <string name="locked">Locked</string>
+    <string name="unlock">Unlock</string>
+
+    <!-- Notification -->
+    <string name="reminder_title">Period coming soon</string>
+    <string name="reminder_body">Your period is expected in %1$d days.</string>
+    <string name="reminder_body_tomorrow">Your period is expected tomorrow.</string>
+    <string name="reminder_body_today">Your period is expected today.</string>
+    <string name="channel_name">Period reminders</string>
+</resources>

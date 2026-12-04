@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Παρακολούθηση Περιόδου</string>
+    <string name="tab_calendar">Ημερολόγιο</string>
+    <string name="tab_stats">Στατιστικά</string>
+    <string name="tab_settings">Ρυθμίσεις</string>
+
+    <string-array name="months">
+        <item>Ιανουάριος</item>
+        <item>Φεβρουάριος</item>
+        <item>Μάρτιος</item>
+        <item>Απρίλιος</item>
+        <item>Μάιος</item>
+        <item>Ιούνιος</item>
+        <item>Ιούλιος</item>
+        <item>Αύγουστος</item>
+        <item>Σεπτέμβριος</item>
+        <item>Οκτώβριος</item>
+        <item>Νοέμβριος</item>
+        <item>Δεκέμβριος</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Δευ</item>
+        <item>Τρι</item>
+        <item>Τετ</item>
+        <item>Πεμ</item>
+        <item>Παρ</item>
+        <item>Σαβ</item>
+        <item>Κυρ</item>
+    </string-array>
+    <string-array name="weekdays_long">
+        <item>Δευτέρα</item>
+        <item>Τρίτη</item>
+        <item>Τετάρτη</item>
+        <item>Πέμπτη</item>
+        <item>Παρασκευή</item>
+        <item>Σάββατο</item>
+        <item>Κυριακή</item>
+    </string-array>
+    <string name="today">Σήμερα</string>
+    <string name="prev_month">Προηγούμενος μήνας</string>
+    <string name="next_month">Επόμενος μήνας</string>
+
+    <string name="legend_period">Περίοδος</string>
+    <string name="legend_predicted">Πρόβλεψη</string>
+    <string name="legend_fertile">Γόνιμες</string>
+    <string name="legend_note">Σημείωση</string>
+    <string name="next_period_in">Επόμενη περίοδος σε %1$d ημέρες</string>
+    <string name="next_period_tomorrow">Επόμενη περίοδος αύριο</string>
+    <string name="next_period_today">Η περίοδος αναμένεται σήμερα</string>
+    <plurals name="period_late">
+        <item quantity="one">Η περίοδος αναμένεται — %1$d ημέρα καθυστέρηση</item>
+        <item quantity="other">Η περίοδος αναμένεται — %1$d ημέρες καθυστέρηση</item>
+    </plurals>
+    <string name="cycle_day">Ημέρα κύκλου %1$d</string>
+    <string name="period_day">Ημέρα περιόδου %1$d</string>
+    <string name="no_data">Πατήστε μια ημέρα για να καταγράψετε την περίοδο</string>
+    <string name="tap_to_edit">Πατήστε μια ημέρα για λεπτομέρειες</string>
+
+    <string name="period">Περίοδος</string>
+    <string name="had_period">Είχα περίοδο</string>
+    <string name="flow">Ροή</string>
+    <string name="flow_light">Ελαφριά</string>
+    <string name="flow_medium">Μέτρια</string>
+    <string name="flow_heavy">Έντονη</string>
+    <string name="symptoms">Συμπτώματα</string>
+    <string name="mood">Διάθεση</string>
+    <string name="note">Σημείωση</string>
+    <string name="note_placeholder">Γράψτε ό,τι θέλετε για αυτή την ημέρα…</string>
+    <string name="clear_day">Καθαρισμός ημέρας</string>
+    <string name="clear_day_confirm">Να αφαιρεθούν όλα όσα καταγράφηκαν για αυτή την ημέρα;</string>
+    <string name="cancel">Άκυρο</string>
+    <string name="remove">Αφαίρεση</string>
+    <string name="new_tag_placeholder">+ Νέα ετικέτα</string>
+
+    <string name="symptom_cramps">Κράμπες</string>
+    <string name="symptom_headache">Πονοκέφαλος</string>
+    <string name="symptom_bloating">Φούσκωμα</string>
+    <string name="symptom_acne">Ακμή</string>
+    <string name="symptom_tender_breasts">Ευαισθησία στήθους</string>
+    <string name="symptom_back_pain">Πόνος στη μέση</string>
+    <string name="symptom_fatigue">Κούραση</string>
+    <string name="symptom_nausea">Ναυτία</string>
+    <string name="mood_happy">Χαρούμενη</string>
+    <string name="mood_calm">Ήρεμη</string>
+    <string name="mood_sad">Λυπημένη</string>
+    <string name="mood_irritable">Ευερέθιστη</string>
+    <string name="mood_anxious">Αγχωμένη</string>
+    <string name="mood_energetic">Ενεργητική</string>
+
+    <string name="next_period">Επόμενη περίοδος</string>
+    <string name="avg_cycle">Μέσος κύκλος</string>
+    <string name="avg_period">Μέση περίοδος</string>
+    <plurals name="days">
+        <item quantity="one">%1$d ημέρα</item>
+        <item quantity="other">%1$d ημέρες</item>
+    </plurals>
+    <string name="cycles_logged">Καταγεγραμμένες περίοδοι</string>
+    <string name="history">Ιστορικό κύκλων</string>
+    <string name="history_empty">Καταγράψτε τουλάχιστον δύο περιόδους για να δείτε το ιστορικό.</string>
+    <string name="defaults_note">Οι προβλέψεις χρησιμοποιούν κύκλο 28 ημερών μέχρι να καταγράψετε δύο περιόδους με απόσταση 15–60 ημερών.</string>
+    <string name="started">Έναρξη %1$s</string>
+    <plurals name="cycle_length">
+        <item quantity="one">Κύκλος %1$d ημέρα</item>
+        <item quantity="other">Κύκλος %1$d ημέρες</item>
+    </plurals>
+    <plurals name="period_length">
+        <item quantity="one">Περίοδος %1$d ημέρα</item>
+        <item quantity="other">Περίοδος %1$d ημέρες</item>
+    </plurals>
+    <string name="top_symptoms">Συχνότερα συμπτώματα</string>
+    <string name="none_yet">Δεν έχει καταγραφεί τίποτα ακόμα</string>
+    <string name="disclaimer">Οι προβλέψεις είναι εκτιμήσεις και δεν είναι κατάλληλες για αντισύλληψη ή ιατρικές αποφάσεις.</string>
+
+    <string name="reminders">Υπενθυμίσεις</string>
+    <string name="reminder_enabled">Υπενθύμιση πριν την περίοδο</string>
+    <string name="reminder_days_before">Ημέρες πριν</string>
+    <string name="reminder_time">Ώρα</string>
+    <string name="notifications_denied">Οι ειδοποιήσεις είναι απενεργοποιημένες. Ενεργοποιήστε τις από τις ρυθμίσεις Android.</string>
+    <string name="security">Ασφάλεια</string>
+    <string name="lock_enabled">Κλείδωμα με δακτυλικό αποτύπωμα / PIN</string>
+    <string name="lock_unavailable">Ορίστε πρώτα κλείδωμα οθόνης ή δακτυλικό αποτύπωμα στο τηλέφωνο.</string>
+    <string name="lock_prompt">Ξεκλείδωμα εφαρμογής</string>
+    <string name="language">Γλώσσα</string>
+    <string name="language_system">Γλώσσα τηλεφώνου</string>
+    <string name="custom_tags">Δικές μου ετικέτες</string>
+    <string name="custom_symptoms">Δικά μου συμπτώματα</string>
+    <string name="custom_moods">Δικές μου διαθέσεις</string>
+    <string name="delete_tag_confirm">Διαγραφή της ετικέτας «%1$s»; Θα αφαιρεθεί από όλες τις ημέρες.</string>
+    <string name="backup">Αντίγραφο ασφαλείας</string>
+    <string name="export_data">Εξαγωγή αντιγράφου</string>
+    <string name="import_data">Εισαγωγή αντιγράφου</string>
+    <string name="import_confirm">Η εισαγωγή αντικαθιστά όλα τα δεδομένα της εφαρμογής. Συνέχεια;</string>
+    <plurals name="import_done">
+        <item quantity="one">Έγινε εισαγωγή: %1$d ημέρα.</item>
+        <item quantity="other">Έγινε εισαγωγή: %1$d ημέρες.</item>
+    </plurals>
+    <string name="import_failed">Το αρχείο δεν είναι αντίγραφο αυτής της εφαρμογής.</string>
+    <string name="import_newer">Το αντίγραφο δημιουργήθηκε από νεότερη έκδοση της εφαρμογής.</string>
+    <string name="export_done">Το αντίγραφο αποθηκεύτηκε.</string>
+    <string name="export_failed">Η εξαγωγή απέτυχε.</string>
+    <string name="delete_all">Διαγραφή όλων των δεδομένων</string>
+    <string name="delete_all_confirm">Οριστική διαγραφή όλων των ημερών και ρυθμίσεων; Δεν αναιρείται.</string>
+    <string name="delete">Διαγραφή</string>
+    <string name="about">Τα δεδομένα σας αποθηκεύονται μόνο σε αυτό το τηλέφωνο.</string>
+
+    <string name="locked">Κλειδωμένο</string>
+    <string name="unlock">Ξεκλείδωμα</string>
+
+    <string name="reminder_title">Η περίοδος πλησιάζει</string>
+    <string name="reminder_body">Η περίοδος αναμένεται σε %1$d ημέρες.</string>
+    <string name="reminder_body_tomorrow">Η περίοδος αναμένεται αύριο.</string>
+    <string name="reminder_body_today">Η περίοδος αναμένεται σήμερα.</string>
+    <string name="channel_name">Υπενθυμίσεις περιόδου</string>
+</resources>
