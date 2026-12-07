@@ -33,7 +33,7 @@ public class MainActivity extends LockableActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        LocaleHelper.sync(AppStore.get(this).settings().language);
+        LocaleHelper.sync(this);
         setContentView(R.layout.activity_main);
         Ui.applyInsets(findViewById(R.id.root));
         toolbar = findViewById(R.id.toolbar);

@@ -121,6 +121,7 @@
     <string name="lock_enabled">Κλείδωμα με δακτυλικό αποτύπωμα / PIN</string>
     <string name="lock_unavailable">Ορίστε πρώτα κλείδωμα οθόνης ή δακτυλικό αποτύπωμα στο τηλέφωνο.</string>
     <string name="lock_prompt">Ξεκλείδωμα εφαρμογής</string>
+    <string name="lock_turned_off">Το κλείδωμα απενεργοποιήθηκε γιατί το τηλέφωνο δεν έχει πια κλείδωμα οθόνης.</string>
     <string name="language">Γλώσσα</string>
     <string name="language_system">Γλώσσα τηλεφώνου</string>
     <string name="custom_tags">Δικές μου ετικέτες</string>

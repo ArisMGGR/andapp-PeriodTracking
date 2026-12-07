@@ -154,6 +154,32 @@ public class PredictionTest {
     }
 
     @Test
+    public void averagesOnlyTheLastSixCycles() {
+        // Cycles of 40, 40, then six of 28: all eight average 31, the last six average 28.
+        Prediction p = Prediction.predict(logPeriods(5, "2026-01-01", "2026-02-10", "2026-03-22", "2026-04-19",
+                "2026-05-17", "2026-06-14", "2026-07-12", "2026-08-09", "2026-09-06"), "2026-09-20");
+        assertEquals(28, p.avgCycle);
+    }
+
+    @Test
+    public void loggedPeriodDaysAreNeverShownAsFertile() {
+        // 21-day cycles and 7-day periods: the fertile window (10-17 to 10-23) overlaps the last logged period.
+        Prediction p = Prediction.predict(logPeriods(7, "2026-09-01", "2026-09-22", "2026-10-13"), "2026-10-25");
+        assertEquals("2026-11-03", p.nextStart);
+        assertTrue(p.ovulationDays.contains("2026-10-20"));
+        assertTrue(p.fertileDays.contains("2026-10-20"));
+        for (String date : new String[]{"2026-10-17", "2026-10-18", "2026-10-19"}) assertFalse(p.fertileDays.contains(date));
+    }
+
+    @Test
+    public void noFertileWindowWhenOvulationFallsOnTheLoggedPeriod() {
+        // 21-day cycles and 8-day periods: the estimated ovulation (10-20) is the last logged period day.
+        Prediction p = Prediction.predict(logPeriods(8, "2026-09-01", "2026-09-22", "2026-10-13"), "2026-10-25");
+        assertFalse(p.ovulationDays.contains("2026-10-20"));
+        for (String date : new String[]{"2026-10-21", "2026-10-22", "2026-10-23"}) assertFalse(p.fertileDays.contains(date));
+    }
+
+    @Test
     public void anOngoingPeriodIsLeftOutOfTheAveragePeriodLength() {
         Map<String, DayEntry> entries = logPeriods(7, "2026-10-01"); // finished, 7 days
         entries.putAll(logPeriods(2, "2026-10-29")); // ongoing
