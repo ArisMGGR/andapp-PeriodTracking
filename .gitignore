@@ -18,7 +18,6 @@ period-tracking-backup-*.json
 # Android / Gradle (PeriodTracking-Java)
 # ---------------------------------------------------------------------------
 .gradle/
-.kotlin/
 build/
 local.properties
 *.apk
@@ -40,11 +39,10 @@ tests/PASSES.md
 CLAUDE.local.md
 
 # ---------------------------------------------------------------------------
-# Editors, temp files, OS junk
+# Android Studio, temp files, OS junk
 # ---------------------------------------------------------------------------
 .idea/
 *.iml
-.vscode/
 *.swp
 *~
 *.tmp
