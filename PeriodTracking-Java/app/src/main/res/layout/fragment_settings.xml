@@ -12,6 +12,58 @@
         android:padding="@dimen/space_lg"
         android:paddingBottom="48dp">
 
+        <!-- Appearance -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.SectionTitle"
+                    android:text="@string/appearance" />
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_sm"
+                    android:text="@string/character" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/character_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:layout_marginBottom="@dimen/space_sm"
+                    android:text="@string/marker_color" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/color_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    style="@style/Widget.PeriodTracking.Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:layout_marginBottom="@dimen/space_sm"
+                    android:text="@string/marker_shape" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/shape_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Reminders -->
         <com.google.android.material.card.MaterialCardView style="@style/Widget.PeriodTracking.CardItem">
 

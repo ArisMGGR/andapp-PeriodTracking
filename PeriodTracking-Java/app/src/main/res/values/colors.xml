@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Red and black theme. Every colour in the app comes from here. -->
+<!-- The black theme and its default red accent. The marker colours picked in Settings (with their
+     flow shades) are in ui/Appearance.java, and their theme overlays in themes.xml. -->
 <resources>
     <color name="bg">#0D0D0D</color>
     <color name="surface">#1A1A1A</color>
@@ -12,11 +13,6 @@
     <color name="on_accent">#FFFFFF</color>
 
     <!-- Calendar markings -->
-    <color name="flow_light">#E57373</color>
-    <color name="flow_medium">#D32F2F</color>
-    <color name="flow_heavy">#8E0000</color>
-    <color name="predicted">#D32F2F</color>
     <color name="fertile">#3A1F1F</color>
-    <color name="ovulation">#5C2A2A</color>
     <color name="today">#F2F2F2</color>
 </resources>

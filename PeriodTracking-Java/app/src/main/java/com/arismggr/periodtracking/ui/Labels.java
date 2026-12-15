@@ -57,7 +57,7 @@ public final class Labels {
     /** "29 November 2026" */
     public static String date(Context c, String key) {
         LocalDate d = Dates.parse(key);
-        String month = c.getResources().getStringArray(R.array.months)[d.getMonthValue() - 1];
+        String month = c.getResources().getStringArray(R.array.months_in_date)[d.getMonthValue() - 1];
         return d.getDayOfMonth() + " " + month + " " + d.getYear();
     }
 

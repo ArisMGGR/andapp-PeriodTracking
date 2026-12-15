@@ -52,7 +52,7 @@
     </style>
 
     <style name="TextAppearance.PeriodTracking.Section" parent="">
-        <item name="android:textColor">@color/accent</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
         <item name="android:textSize">@dimen/font_small</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
@@ -89,12 +89,48 @@
 
     <style name="Widget.PeriodTracking.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:textColor">@color/text</item>
-        <item name="strokeColor">@color/accent</item>
+        <item name="strokeColor">?attr/colorPrimary</item>
     </style>
 
     <style name="Widget.PeriodTracking.StepButton" parent="Widget.Material3.Button.TextButton">
         <item name="android:minWidth">48dp</item>
         <item name="android:textSize">@dimen/font_title</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <!--
+        Accent colours picked in Settings > Appearance, laid over Theme.PeriodTracking (which is red).
+        Each matches a palette in ui/Appearance.java: colorPrimary is the medium shade and the
+        containers are that shade faded into the background.
+    -->
+    <style name="ThemeOverlay.PeriodTracking.Pink" parent="">
+        <item name="colorPrimary">#E91E63</item>
+        <item name="colorSecondary">#E91E63</item>
+        <item name="colorPrimaryContainer">#39101E</item>
+        <item name="colorSecondaryContainer">#39101E</item>
+    </style>
+    <style name="ThemeOverlay.PeriodTracking.Purple" parent="">
+        <item name="colorPrimary">#9C27B0</item>
+        <item name="colorSecondary">#9C27B0</item>
+        <item name="colorPrimaryContainer">#2A122E</item>
+        <item name="colorSecondaryContainer">#2A122E</item>
+    </style>
+    <style name="ThemeOverlay.PeriodTracking.Blue" parent="">
+        <item name="colorPrimary">#1E88E5</item>
+        <item name="colorSecondary">#1E88E5</item>
+        <item name="colorPrimaryContainer">#102638</item>
+        <item name="colorSecondaryContainer">#102638</item>
+    </style>
+    <style name="ThemeOverlay.PeriodTracking.Teal" parent="">
+        <item name="colorPrimary">#00897B</item>
+        <item name="colorSecondary">#00897B</item>
+        <item name="colorPrimaryContainer">#0A2623</item>
+        <item name="colorSecondaryContainer">#0A2623</item>
+    </style>
+    <style name="ThemeOverlay.PeriodTracking.Orange" parent="">
+        <item name="colorPrimary">#F57C00</item>
+        <item name="colorSecondary">#F57C00</item>
+        <item name="colorPrimaryContainer">#3B230A</item>
+        <item name="colorSecondaryContainer">#3B230A</item>
     </style>
 </resources>

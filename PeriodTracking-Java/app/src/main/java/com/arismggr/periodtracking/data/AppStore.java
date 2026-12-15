@@ -25,12 +25,14 @@ public final class AppStore {
     private static final String PREFS = "periodtracking";
     private static final String ENTRIES_KEY = "entries.v1";
     private static final String SETTINGS_KEY = "settings.v1";
+    private static final String PET_KEY = "pet.v1";
 
     private static AppStore instance;
 
     private final SharedPreferences prefs;
     private TreeMap<String, DayEntry> entries = new TreeMap<>();
     private Settings settings = new Settings();
+    private Pet pet;
     private final List<Runnable> listeners = new ArrayList<>();
 
     /** Set when saved data could not be read and could not be copied aside: saving would destroy it. */
@@ -59,6 +61,30 @@ public final class AppStore {
             if (rawSettings != null) copy.putString(SETTINGS_KEY + ".unreadable", rawSettings);
             if (!copy.commit()) saveBlocked = true;
         }
+        String rawPet = prefs.getString(PET_KEY, null);
+        pet = loadPet(rawPet);
+        if (rawPet == null) savePet(); // so a new pet's bars keep draining from now, across restarts
+        if (rawSettings != null && lockedChoiceWasReset(rawSettings)) changed(); // save the reset
+    }
+
+    /** True if the stored settings picked the heart or the cat before they were unlocked. */
+    private boolean lockedChoiceWasReset(String raw) {
+        try {
+            JSONObject o = new JSONObject(raw);
+            return !settings.markerShape.equals(o.optString("markerShape", settings.markerShape))
+                    || !settings.character.equals(o.optString("character", settings.character));
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
+    private static Pet loadPet(String raw) {
+        long now = System.currentTimeMillis();
+        try {
+            return raw != null ? Pet.fromJson(new JSONObject(raw), now) : Pet.fresh(now);
+        } catch (JSONException e) {
+            return Pet.fresh(now);
+        }
     }
 
     // ----- Reading -----
@@ -86,6 +112,31 @@ public final class AppStore {
             cachedPredictionDay = today;
         }
         return cachedPrediction;
+    }
+
+    // ----- The home-page character -----
+
+    public interface PetEditor {
+        void edit(Pet pet);
+    }
+
+    /** The character's state; read it, change it with {@link #updatePet}. */
+    public Pet pet() {
+        return pet;
+    }
+
+    public void updatePet(PetEditor editor) {
+        editor.edit(pet);
+        savePet();
+        for (Runnable l : new ArrayList<>(listeners)) l.run();
+    }
+
+    private void savePet() {
+        try {
+            prefs.edit().putString(PET_KEY, pet.toJson().toString()).apply();
+        } catch (JSONException e) {
+            Log.e(TAG, "Failed to save pet", e);
+        }
     }
 
     // ----- Changing -----
@@ -144,6 +195,7 @@ public final class AppStore {
     public void replaceAll(Map<String, DayEntry> newEntries, Settings newSettings) {
         entries = new TreeMap<>(newEntries);
         settings = newSettings.copy();
+        settings.dropLockedChoices();
         changed();
     }
 

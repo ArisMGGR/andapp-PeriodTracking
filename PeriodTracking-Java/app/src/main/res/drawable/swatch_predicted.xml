@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <stroke android:width="2dp" android:color="@color/predicted" android:dashWidth="3dp" android:dashGap="2dp" />
+    <stroke android:width="2dp" android:color="?attr/colorPrimary" android:dashWidth="3dp" android:dashGap="2dp" />
     <size android:width="14dp" android:height="14dp" />
 </shape>

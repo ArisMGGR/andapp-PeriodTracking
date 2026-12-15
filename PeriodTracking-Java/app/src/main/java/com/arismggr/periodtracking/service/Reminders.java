@@ -16,6 +16,7 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.arismggr.periodtracking.R;
+import com.arismggr.periodtracking.ui.Appearance;
 import com.arismggr.periodtracking.data.AppStore;
 import com.arismggr.periodtracking.data.Dates;
 import com.arismggr.periodtracking.data.Prediction;
@@ -88,7 +89,7 @@ public final class Reminders {
         if (manager != null) {
             NotificationChannel channel = new NotificationChannel(CHANNEL_ID, c.getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT);
             channel.enableLights(true);
-            channel.setLightColor(ContextCompat.getColor(context, R.color.accent));
+            channel.setLightColor(Appearance.palette(settings.markerColor).medium);
             manager.createNotificationChannel(channel);
         }
 
@@ -97,7 +98,7 @@ public final class Reminders {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setColor(ContextCompat.getColor(context, R.color.accent))
+                .setColor(Appearance.palette(settings.markerColor).medium)
                 .setContentTitle(c.getString(R.string.reminder_title))
                 .setContentText(body)
                 .setContentIntent(contentIntent)

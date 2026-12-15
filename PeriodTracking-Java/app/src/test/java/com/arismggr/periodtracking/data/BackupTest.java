@@ -1,6 +1,7 @@
 package com.arismggr.periodtracking.data;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -35,6 +36,9 @@ public class BackupTest {
         s.language = Settings.LANGUAGE_EL;
         s.reminderDaysBefore = 3;
         s.customSymptoms.add(new Settings.CustomTag("custom:abc-x", "Dizzy"));
+        s.markerColor = "teal";
+        s.markerShape = "star";
+        s.character = "none";
         return s;
     }
 
@@ -68,7 +72,7 @@ public class BackupTest {
                 + "\"entries\":[{\"date\":\"2026-02-30\",\"period\":true},"
                 + "{\"date\":\"2026-03-01\",\"period\":false,\"flow\":\"heavy\",\"symptoms\":[\"a\",5],\"moods\":\"x\"},"
                 + "\"garbage\"],"
-                + "\"settings\":{\"reminderHour\":99,\"language\":\"fr\",\"customMoods\":[{\"id\":\"no-prefix\",\"label\":\"x\"}]}}";
+                + "\"settings\":{\"reminderHour\":99,\"language\":\"fr\",\"markerShape\":\"square\",\"markerColor\":3,\"customMoods\":[{\"id\":\"no-prefix\",\"label\":\"x\"}]}}";
         Backup.Data data = Backup.parse(text);
         assertEquals(Collections.singleton("2026-03-01"), data.entries.keySet());
         DayEntry e = data.entries.get("2026-03-01");
@@ -78,5 +82,53 @@ public class BackupTest {
         assertEquals(new Settings().reminderHour, data.settings.reminderHour);
         assertEquals(Settings.LANGUAGE_SYSTEM, data.settings.language);
         assertTrue(data.settings.customMoods.isEmpty());
+        assertEquals(new Settings().markerShape, data.settings.markerShape);
+        assertEquals(new Settings().markerColor, data.settings.markerColor);
+    }
+
+    @Test
+    public void oldBackupsWithoutAppearanceGetTheDefaults() throws Exception {
+        Backup.Data data = Backup.parse("{\"app\":\"app-PeriodTracking\",\"version\":1,\"settings\":{}}");
+        assertEquals("red", data.settings.markerColor);
+        assertEquals("circle", data.settings.markerShape);
+        assertEquals("none", data.settings.character);
+    }
+
+    @Test
+    public void heartAndCatPickedBeforeTheLockAreReset() throws Exception {
+        Backup.Data data = Backup.parse("{\"app\":\"app-PeriodTracking\",\"version\":1,"
+                + "\"settings\":{\"markerShape\":\"heart\",\"character\":\"black_cat\"}}");
+        assertEquals("circle", data.settings.markerShape);
+        assertEquals("none", data.settings.character);
+        assertFalse(data.settings.heartUnlocked);
+        assertFalse(data.settings.catUnlocked);
+    }
+
+    @Test
+    public void unlockedHeartAndCatSurviveARoundTrip() throws Exception {
+        Settings s = new Settings();
+        s.heartUnlocked = true;
+        s.catUnlocked = true;
+        s.markerShape = "heart";
+        s.character = "black_cat";
+        Backup.Data data = Backup.parse(Backup.serialize(new TreeMap<>(), s, Instant.EPOCH));
+        assertEquals(s, data.settings);
+    }
+
+    @Test
+    public void passwordsIgnoreCaseAndSpaces() {
+        String hash = Settings.hashPassword("sample");
+        assertTrue(Settings.passwordMatches(" Sample ", hash));
+        assertTrue(Settings.passwordMatches("SAMPLE", hash));
+        assertFalse(Settings.passwordMatches("samples", hash));
+        assertFalse(Settings.passwordMatches("", hash));
+        assertFalse(Settings.passwordMatches(null, hash));
+    }
+
+    @Test
+    public void storedPasswordsAreSha256Hex() {
+        assertTrue(Settings.HEART_PASSWORD.matches("[0-9a-f]{64}"));
+        assertTrue(Settings.CAT_PASSWORD.matches("[0-9a-f]{64}"));
+        assertFalse(Settings.HEART_PASSWORD.equals(Settings.CAT_PASSWORD));
     }
 }

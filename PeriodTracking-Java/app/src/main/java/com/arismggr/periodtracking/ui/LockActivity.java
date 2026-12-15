@@ -16,6 +16,7 @@ public class LockActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         LockableActivity.enableDarkEdgeToEdge(this);
+        Appearance.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lock);
         Ui.applyInsets(findViewById(R.id.root));

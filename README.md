@@ -6,7 +6,9 @@ All data stays on your phone. There is no account and no cloud.
 
 ## Features
 
-- **Calendar**: a month view (swipe or use the arrows to change month). Period days are shown as red hearts, darker for heavier flow. Predicted period days have a dashed red outline, the fertile window is shaded, days with notes or tags get a dot, and the day of the cycle is shown above each date.
+- **Home**: a big countdown of the days until your next period (or which day of your period it is, or how late it is), with a character that greets you.
+- **Appearance**: pick the colour (red, pink, purple, blue, teal, orange) and shape (heart, circle, star, flower, drop) of the period markers, and the home page character (black cat, or none). To add a character, put its picture in `res/drawable-nodpi`, add its id to `Settings.CHARACTERS` and a case in `ui/Appearance.java`.
+- **Calendar**: a month view (swipe or use the arrows to change month). Period days are shown as red circles by default, darker for heavier flow. Predicted period days have a dashed red outline, the fertile window is shaded, days with notes or tags get a dot, and the day of the cycle is shown above each date.
 - **Day details**: tap a day to log your period and flow (light / medium / heavy), symptoms, mood, your own custom tags and a note. Changes are saved straight away.
 - **Predictions**: the next period and fertile window, from the average of your last 6 cycles (a 28-day cycle until you have logged two periods 15–60 days apart, and a 5-day period until one logged period has ended).
 - **Stats**: next period, average cycle and period length, cycle history and most common symptoms.
@@ -43,7 +45,7 @@ Paths are inside `PeriodTracking-Java`.
 | `app/src/main/java/.../ui/` | Activities and fragments: calendar, day editor, stats, settings, lock screen |
 | `app/src/main/java/.../service/` | Reminder scheduling and notifications |
 | `app/src/main/res/values/strings.xml` | English text (`values-el/` for Greek) |
-| `app/src/main/res/values/colors.xml` | The red and black colours |
+| `app/src/main/res/values/colors.xml` | The black theme colours and the default red accent (the marker colours are in `ui/Appearance.java`) |
 | `app/src/test/` | Unit tests |
 
 ## Limitations

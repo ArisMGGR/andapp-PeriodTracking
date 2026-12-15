@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Παρακολούθηση Περιόδου</string>
+    <string name="tab_home">Αρχική</string>
     <string name="tab_calendar">Ημερολόγιο</string>
     <string name="tab_stats">Στατιστικά</string>
     <string name="tab_settings">Ρυθμίσεις</string>
@@ -18,6 +19,21 @@
         <item>Οκτώβριος</item>
         <item>Νοέμβριος</item>
         <item>Δεκέμβριος</item>
+    </string-array>
+    <!-- Month names inside a date: genitive ("29 Νοεμβρίου 2026"). -->
+    <string-array name="months_in_date">
+        <item>Ιανουαρίου</item>
+        <item>Φεβρουαρίου</item>
+        <item>Μαρτίου</item>
+        <item>Απριλίου</item>
+        <item>Μαΐου</item>
+        <item>Ιουνίου</item>
+        <item>Ιουλίου</item>
+        <item>Αυγούστου</item>
+        <item>Σεπτεμβρίου</item>
+        <item>Οκτωβρίου</item>
+        <item>Νοεμβρίου</item>
+        <item>Δεκεμβρίου</item>
     </string-array>
     <string-array name="weekdays_short">
         <item>Δευ</item>
@@ -153,4 +169,72 @@
     <string name="reminder_body_tomorrow">Η περίοδος αναμένεται αύριο.</string>
     <string name="reminder_body_today">Η περίοδος αναμένεται σήμερα.</string>
     <string name="channel_name">Υπενθυμίσεις περιόδου</string>
+
+    <!-- Home -->
+    <string name="good_morning">Καλημέρα!</string>
+    <string name="good_afternoon">Καλό απόγευμα!</string>
+    <string name="good_evening">Καλησπέρα!</string>
+    <plurals name="home_days_left">
+        <item quantity="one">ημέρα μέχρι την επόμενη περίοδο</item>
+        <item quantity="other">ημέρες μέχρι την επόμενη περίοδο</item>
+    </plurals>
+    <plurals name="home_days_late">
+        <item quantity="one">ημέρα καθυστέρηση</item>
+        <item quantity="other">ημέρες καθυστέρηση</item>
+    </plurals>
+    <string name="home_period_day">ημέρα της περιόδου σου</string>
+    <plurals name="home_period_usually">
+        <item quantity="one">Η περίοδός σου συνήθως διαρκεί %1$d ημέρα</item>
+        <item quantity="other">Η περίοδός σου συνήθως διαρκεί %1$d ημέρες</item>
+    </plurals>
+    <string name="home_expected_on">Αναμένεται %1$s</string>
+    <string name="home_no_data">Κατάγραψε την περίοδό σου στο ημερολόγιο για να ξεκινήσει η αντίστροφη μέτρηση</string>
+
+    <!-- Appearance -->
+    <string name="appearance">Εμφάνιση</string>
+    <string name="character">Χαρακτήρας στην αρχική</string>
+    <string name="character_none">Κανένας</string>
+    <string name="character_black_cat">Μαύρη γάτα</string>
+    <string name="character_black_cat_sound">Νιάου!</string>
+
+    <!-- Feeding the character on the home page -->
+    <string-array name="feed_lines">
+        <item>Νιαμ!</item>
+        <item>Πεντανόστιμο!</item>
+        <item>Ευχαριστώ!</item>
+        <item>Μμμ, τέλειο!</item>
+        <item>Κι άλλο!</item>
+    </string-array>
+    <string name="food_fish">Ψάρι</string>
+    <string name="food_milk">Γάλα</string>
+    <string name="food_chicken">Κοτόπουλο</string>
+    <string name="food_cupcake">Κεκάκι</string>
+    <string name="feed_with">Τάισμα: %1$s</string>
+    <string name="marker_color">Χρώμα</string>
+    <string name="marker_shape">Σύμβολο περιόδου</string>
+    <string name="color_red">Κόκκινο</string>
+    <string name="color_pink">Ροζ</string>
+    <string name="color_purple">Μωβ</string>
+    <string name="color_blue">Μπλε</string>
+    <string name="color_teal">Πετρόλ</string>
+    <string name="color_orange">Πορτοκαλί</string>
+    <string name="shape_heart">Καρδιά</string>
+    <string name="shape_circle">Κύκλος</string>
+    <string name="shape_star">Αστέρι</string>
+    <string name="shape_flower">Λουλούδι</string>
+    <string name="shape_drop">Σταγόνα</string>
+    <!-- Locked appearance options -->
+    <string name="unlock_title">Κλειδωμένο</string>
+    <string name="unlock_message">Γράψε τον κωδικό για να το ξεκλειδώσεις.</string>
+    <string name="unlock_hint">Κωδικός</string>
+    <string name="unlock_wrong">Λάθος κωδικός</string>
+
+    <!-- The character's needs on the home page -->
+    <string name="pet_food">Φαγητό: %1$d%%</string>
+    <string name="pet_energy">Ύπνος: %1$d%%</string>
+    <string name="pet_sleep">Ύπνος</string>
+    <string name="pet_wake">Ξύπνα</string>
+    <string name="pet_hungry">Πεινάω!</string>
+    <string name="pet_sleepy">Νυστάζω…</string>
+    <string name="pet_asleep">Ζζζ…</string>
 </resources>

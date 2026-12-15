@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Period Tracking</string>
+    <string name="tab_home">Home</string>
     <string name="tab_calendar">Calendar</string>
     <string name="tab_stats">Stats</string>
     <string name="tab_settings">Settings</string>
 
     <string-array name="months">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+    <!-- Month names inside a date ("29 November 2026"); Greek needs the genitive here. -->
+    <string-array name="months_in_date">
         <item>January</item>
         <item>February</item>
         <item>March</item>
@@ -161,4 +177,72 @@
     <string name="reminder_body_tomorrow">Your period is expected tomorrow.</string>
     <string name="reminder_body_today">Your period is expected today.</string>
     <string name="channel_name">Period reminders</string>
+
+    <!-- Home -->
+    <string name="good_morning">Good morning!</string>
+    <string name="good_afternoon">Good afternoon!</string>
+    <string name="good_evening">Good evening!</string>
+    <plurals name="home_days_left">
+        <item quantity="one">day until your next period</item>
+        <item quantity="other">days until your next period</item>
+    </plurals>
+    <plurals name="home_days_late">
+        <item quantity="one">day late</item>
+        <item quantity="other">days late</item>
+    </plurals>
+    <string name="home_period_day">day of your period</string>
+    <plurals name="home_period_usually">
+        <item quantity="one">Your periods usually last %1$d day</item>
+        <item quantity="other">Your periods usually last %1$d days</item>
+    </plurals>
+    <string name="home_expected_on">Expected %1$s</string>
+    <string name="home_no_data">Log your period in the calendar to start the countdown</string>
+
+    <!-- Appearance -->
+    <string name="appearance">Appearance</string>
+    <string name="character">Character on the home page</string>
+    <string name="character_none">None</string>
+    <string name="character_black_cat">Black cat</string>
+    <string name="character_black_cat_sound">Meow!</string>
+
+    <!-- Feeding the character on the home page -->
+    <string-array name="feed_lines">
+        <item>Yum!</item>
+        <item>Delicious!</item>
+        <item>Thank you!</item>
+        <item>Mmm, tasty!</item>
+        <item>More please!</item>
+    </string-array>
+    <string name="food_fish">Fish</string>
+    <string name="food_milk">Milk</string>
+    <string name="food_chicken">Chicken</string>
+    <string name="food_cupcake">Cupcake</string>
+    <string name="feed_with">Feed: %1$s</string>
+    <string name="marker_color">Colour</string>
+    <string name="marker_shape">Period marker</string>
+    <string name="color_red">Red</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_orange">Orange</string>
+    <string name="shape_heart">Heart</string>
+    <string name="shape_circle">Circle</string>
+    <string name="shape_star">Star</string>
+    <string name="shape_flower">Flower</string>
+    <string name="shape_drop">Drop</string>
+    <!-- Locked appearance options -->
+    <string name="unlock_title">Locked</string>
+    <string name="unlock_message">Enter the password to unlock this.</string>
+    <string name="unlock_hint">Password</string>
+    <string name="unlock_wrong">Wrong password</string>
+
+    <!-- The character's needs on the home page -->
+    <string name="pet_food">Food: %1$d%%</string>
+    <string name="pet_energy">Sleep: %1$d%%</string>
+    <string name="pet_sleep">Sleep</string>
+    <string name="pet_wake">Wake up</string>
+    <string name="pet_hungry">I\'m hungry!</string>
+    <string name="pet_sleepy">I\'m sleepy…</string>
+    <string name="pet_asleep">Zzz…</string>
 </resources>

@@ -82,6 +82,11 @@ public final class Backup {
         o.put("reminderHour", s.reminderHour);
         o.put("customSymptoms", tagsToJson(s.customSymptoms));
         o.put("customMoods", tagsToJson(s.customMoods));
+        o.put("markerColor", s.markerColor);
+        o.put("markerShape", s.markerShape);
+        o.put("character", s.character);
+        o.put("heartUnlocked", s.heartUnlocked);
+        o.put("catUnlocked", s.catUnlocked);
         return o;
     }
 
@@ -162,6 +167,11 @@ public final class Backup {
         return (int) d;
     }
 
+    private static String oneOf(Object v, String[] allowed, String fallback) {
+        for (String a : allowed) if (a.equals(v)) return a;
+        return fallback;
+    }
+
     private static List<Settings.CustomTag> parseTags(Object value) {
         List<Settings.CustomTag> out = new ArrayList<>();
         if (!(value instanceof JSONArray)) return out;
@@ -193,6 +203,12 @@ public final class Backup {
         s.reminderHour = intIn(r.opt("reminderHour"), 0, 23, defaults.reminderHour);
         s.customSymptoms = parseTags(r.opt("customSymptoms"));
         s.customMoods = parseTags(r.opt("customMoods"));
+        s.markerColor = oneOf(r.opt("markerColor"), Settings.MARKER_COLORS, defaults.markerColor);
+        s.markerShape = oneOf(r.opt("markerShape"), Settings.MARKER_SHAPES, defaults.markerShape);
+        s.character = oneOf(r.opt("character"), Settings.CHARACTERS, defaults.character);
+        s.heartUnlocked = Boolean.TRUE.equals(r.opt("heartUnlocked"));
+        s.catUnlocked = Boolean.TRUE.equals(r.opt("catUnlocked"));
+        s.dropLockedChoices(); // older data picked heart / cat before they were locked
         return s;
     }
 }

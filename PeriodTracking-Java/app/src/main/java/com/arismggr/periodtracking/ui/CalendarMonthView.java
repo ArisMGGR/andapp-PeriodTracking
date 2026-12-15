@@ -17,7 +17,6 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.PathParser;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.widget.ExploreByTouchHelper;
@@ -33,8 +32,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A month grid (Monday first). Period days are red hearts (darker for heavier flow), predicted
- * days have a dashed red outline, the fertile window is shaded and days with details get a dot.
+ * A month grid (Monday first). Period days are markers in the chosen shape and colour (darker for
+ * heavier flow), predicted days have a dashed outline, the fertile window is shaded and days with details get a dot.
  * Tap a day to open it; swipe left or right to change month.
  */
 public class CalendarMonthView extends View {
@@ -55,17 +54,12 @@ public class CalendarMonthView extends View {
     private final float borderWidth = 2 * density;
     private final float swipeDistance = 50 * density;
 
-    /** Material "favorite" heart in a 24x24 box; its shape spans x 2-22 and y 3-21.35. */
-    private static final String HEART_PATH = "M12,21.35l-1.45,-1.32C5.4,15.36 2,12.28 2,8.5 2,5.42 4.42,3 7.5,3"
-            + "c1.74,0 3.41,0.81 4.5,2.09C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.42 22,8.5"
-            + "c0,3.78 -3.4,6.86 -8.55,11.54L12,21.35z";
-    private static final float HEART_CX = 12f;
-    private static final float HEART_CY = 12.175f;
-    private final Path heartUnit = PathParser.createPathFromPathData(HEART_PATH);
-    private final Path heart = new Path();
-    private final Matrix heartMatrix = new Matrix();
-    /** Heart about as wide as the day circle (20 path units -> 38dp). */
-    private final float heartScale = 38 * density / 20f;
+    /** Period marker in the user's chosen shape, about as wide as the day circle (20 path units -> 38dp). */
+    private Path markerUnit = Appearance.shape("heart");
+    private final Path marker = new Path();
+    private final Matrix markerMatrix = new Matrix();
+    private final float markerScale = 38 * density / 20f;
+    private Appearance.Palette palette = Appearance.palette("red");
 
     private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -93,7 +87,7 @@ public class CalendarMonthView extends View {
         strokePaint.setColor(color(R.color.today));
         dashedPaint.setStyle(Paint.Style.STROKE);
         dashedPaint.setStrokeWidth(borderWidth);
-        dashedPaint.setColor(color(R.color.predicted));
+        dashedPaint.setColor(palette.medium);
         dashedPaint.setPathEffect(new DashPathEffect(new float[]{4 * density, 3 * density}, 0));
         dayPaint.setTextAlign(Paint.Align.CENTER);
         dayPaint.setTextSize(getResources().getDimension(R.dimen.font_body));
@@ -163,6 +157,14 @@ public class CalendarMonthView extends View {
         accessibility.invalidateRoot();
     }
 
+    /** The marker colour and shape picked in Settings. */
+    public void setAppearance(String colorId, String shapeId) {
+        palette = Appearance.palette(colorId);
+        markerUnit = Appearance.shape(shapeId);
+        dashedPaint.setColor(palette.medium);
+        invalidate();
+    }
+
     public void setData(Map<String, DayEntry> entries, Prediction prediction, String today) {
         this.entries = entries;
         this.prediction = prediction;
@@ -198,12 +200,6 @@ public class CalendarMonthView extends View {
         out.set((int) (col * w), (int) (headerHeight + row * cellHeight), (int) ((col + 1) * w), (int) (headerHeight + (row + 1) * cellHeight));
     }
 
-    private int flowColor(String flow) {
-        if (DayEntry.FLOW_LIGHT.equals(flow)) return color(R.color.flow_light);
-        if (DayEntry.FLOW_HEAVY.equals(flow)) return color(R.color.flow_heavy);
-        return color(R.color.flow_medium);
-    }
-
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         float w = cellWidth();
@@ -236,17 +232,16 @@ public class CalendarMonthView extends View {
             boolean isPredicted = prediction != null && prediction.predictedDays.contains(date);
 
             if (isFertile && !isPeriod) {
-                fillPaint.setColor(color(isOvulation ? R.color.ovulation : R.color.fertile));
+                fillPaint.setColor(isOvulation ? palette.ovulation() : palette.fertile());
                 canvas.drawCircle(cx, cy, circleRadius, fillPaint);
             }
             if (isPredicted) canvas.drawCircle(cx, cy, inner, dashedPaint);
             if (isPeriod) {
-                fillPaint.setColor(flowColor(entry.flow));
-                heartMatrix.setTranslate(-HEART_CX, -HEART_CY);
-                heartMatrix.postScale(heartScale, heartScale);
-                heartMatrix.postTranslate(cx, cy);
-                heartUnit.transform(heartMatrix, heart);
-                canvas.drawPath(heart, fillPaint);
+                fillPaint.setColor(palette.flow(entry.flow));
+                markerMatrix.setScale(markerScale, markerScale);
+                markerMatrix.postTranslate(cx, cy);
+                markerUnit.transform(markerMatrix, marker);
+                canvas.drawPath(marker, fillPaint);
             }
             if (isToday) canvas.drawCircle(cx, cy, inner, strokePaint);
 

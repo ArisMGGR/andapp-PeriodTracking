@@ -69,7 +69,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="@string/today"
-                            android:textColor="@color/accent"
+                            android:textColor="?attr/colorPrimary"
                             android:textSize="@dimen/font_small" />
                     </LinearLayout>
 
@@ -98,6 +98,7 @@
             app:chipSpacingVertical="@dimen/space_sm">
 
             <TextView
+                android:id="@+id/legend_period"
                 style="@style/Widget.PeriodTracking.Muted"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -107,6 +108,7 @@
                 app:drawableStartCompat="@drawable/swatch_period" />
 
             <TextView
+                android:id="@+id/legend_predicted"
                 style="@style/Widget.PeriodTracking.Muted"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -116,6 +118,7 @@
                 app:drawableStartCompat="@drawable/swatch_predicted" />
 
             <TextView
+                android:id="@+id/legend_fertile"
                 style="@style/Widget.PeriodTracking.Muted"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

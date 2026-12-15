@@ -15,6 +15,7 @@ public abstract class LockableActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         enableDarkEdgeToEdge(this);
+        Appearance.applyTheme(this);
         super.onCreate(savedInstanceState);
     }
 

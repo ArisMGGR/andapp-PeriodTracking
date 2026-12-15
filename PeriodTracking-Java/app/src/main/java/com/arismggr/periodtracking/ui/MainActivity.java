@@ -18,7 +18,7 @@ import com.arismggr.periodtracking.service.Reminders;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-/** The three tabs: calendar, stats and settings. */
+/** The four tabs: home, calendar, stats and settings. */
 public class MainActivity extends LockableActivity {
     /** The notification permission is checked once per app start. */
     private static boolean notificationsChecked;
@@ -44,7 +44,7 @@ public class MainActivity extends LockableActivity {
             return true;
         });
         nav.setOnItemReselectedListener(item -> {});
-        if (savedInstanceState == null) showTab(R.id.nav_calendar);
+        if (savedInstanceState == null) showTab(R.id.nav_home);
     }
 
     @Override
@@ -78,14 +78,16 @@ public class MainActivity extends LockableActivity {
     private static String tagFor(int itemId) {
         if (itemId == R.id.nav_stats) return "stats";
         if (itemId == R.id.nav_settings) return "settings";
-        return "calendar";
+        if (itemId == R.id.nav_calendar) return "calendar";
+        return "home";
     }
 
     private static Fragment create(String tag) {
         switch (tag) {
             case "stats": return new StatsFragment();
             case "settings": return new SettingsFragment();
-            default: return new CalendarFragment();
+            case "calendar": return new CalendarFragment();
+            default: return new HomeFragment();
         }
     }
 
@@ -93,7 +95,7 @@ public class MainActivity extends LockableActivity {
         String selected = tagFor(itemId);
         FragmentManager fm = getSupportFragmentManager();
         FragmentTransaction tx = fm.beginTransaction().setReorderingAllowed(true);
-        for (String tag : new String[]{"calendar", "stats", "settings"}) {
+        for (String tag : new String[]{"home", "calendar", "stats", "settings"}) {
             Fragment f = fm.findFragmentByTag(tag);
             if (tag.equals(selected)) {
                 if (f == null) tx.add(R.id.fragment_container, create(tag), tag);
@@ -109,6 +111,7 @@ public class MainActivity extends LockableActivity {
     private void setTitleFor(int itemId) {
         if (itemId == R.id.nav_stats) toolbar.setTitle(R.string.tab_stats);
         else if (itemId == R.id.nav_settings) toolbar.setTitle(R.string.tab_settings);
+        else if (itemId == R.id.nav_calendar) toolbar.setTitle(R.string.tab_calendar);
         else toolbar.setTitle(R.string.app_name);
     }
 }

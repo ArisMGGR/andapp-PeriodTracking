@@ -2,12 +2,17 @@ package com.arismggr.periodtracking.ui;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.InputType;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,6 +20,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 
 import com.arismggr.periodtracking.R;
 import com.arismggr.periodtracking.data.Backup;
@@ -122,8 +128,137 @@ public class SettingsFragment extends StoreFragment {
             languages.addView(chip);
         }
 
+        renderAppearance(s);
         renderCustomTags(R.id.custom_symptom_group, TagKind.SYMPTOM, s);
         renderCustomTags(R.id.custom_mood_group, TagKind.MOOD, s);
+    }
+
+    // ----- Appearance -----
+
+    private void renderAppearance(Settings s) {
+        float density = getResources().getDisplayMetrics().density;
+        int icon = Math.round(20 * density);
+        Appearance.Palette palette = Appearance.palette(s.markerColor);
+
+        ChipGroup characters = root.findViewById(R.id.character_group);
+        characters.removeAllViews();
+        for (String id : Settings.CHARACTERS) {
+            Appearance.Character character = Appearance.character(id);
+            boolean locked = "black_cat".equals(id) && !s.catUnlocked;
+            Chip chip = Ui.choiceChip(characters, lockLabel(getString(character.name), locked), id.equals(s.character));
+            if (character.picture != 0) {
+                chip.setChipIconResource(character.picture);
+                chip.setChipIconSize(28 * density);
+                chip.setChipIconTint(null);
+                chip.setChipIconVisible(true);
+            }
+            chip.setOnClickListener(v -> {
+                if (locked) {
+                    refresh(); // keep the old pick checked until the password is right
+                    askPassword(Settings.CAT_PASSWORD, () -> store().updateSettings(x -> {
+                        x.catUnlocked = true;
+                        x.character = id;
+                    }));
+                } else {
+                    store().updateSettings(x -> x.character = id);
+                }
+            });
+            characters.addView(chip);
+        }
+
+        ChipGroup colors = root.findViewById(R.id.color_group);
+        colors.removeAllViews();
+        for (String id : Settings.MARKER_COLORS) {
+            boolean selected = id.equals(s.markerColor);
+            Chip chip = Ui.choiceChip(colors, getString(Appearance.colorName(id)), selected);
+            chip.setChipIcon(new MarkerDrawable("circle", selected ? Color.WHITE : Appearance.palette(id).medium, icon));
+            if (selected) {
+                chip.setChipBackgroundColor(ColorStateList.valueOf(Appearance.palette(id).medium));
+                chip.setChipStrokeColor(ColorStateList.valueOf(Appearance.palette(id).medium));
+            }
+            chip.setChipIconTint(null);
+            chip.setChipIconVisible(true);
+            chip.setOnClickListener(v -> setMarkerColor(id));
+            colors.addView(chip);
+        }
+
+        ChipGroup shapes = root.findViewById(R.id.shape_group);
+        shapes.removeAllViews();
+        for (String id : Settings.MARKER_SHAPES) {
+            boolean selected = id.equals(s.markerShape);
+            boolean locked = "heart".equals(id) && !s.heartUnlocked;
+            Chip chip = Ui.choiceChip(shapes, lockLabel(getString(Appearance.shapeName(id)), locked), selected);
+            chip.setChipIcon(new MarkerDrawable(id, selected ? Color.WHITE : palette.medium, icon));
+            if (selected) {
+                chip.setChipBackgroundColor(ColorStateList.valueOf(palette.medium));
+                chip.setChipStrokeColor(ColorStateList.valueOf(palette.medium));
+            }
+            chip.setChipIconTint(null);
+            chip.setChipIconVisible(true);
+            chip.setOnClickListener(v -> {
+                if (locked) {
+                    refresh();
+                    askPassword(Settings.HEART_PASSWORD, () -> store().updateSettings(x -> {
+                        x.heartUnlocked = true;
+                        x.markerShape = id;
+                    }));
+                } else {
+                    store().updateSettings(x -> x.markerShape = id);
+                }
+            });
+            shapes.addView(chip);
+        }
+    }
+
+    private static String lockLabel(String name, boolean locked) {
+        return locked ? name + " 🔒" : name;
+    }
+
+    /** Asks for an unlock password; runs {@code onUnlocked} once it is right. */
+    private void askPassword(String password, Runnable onUnlocked) {
+        EditText input = new EditText(requireContext());
+        input.setSingleLine(true); // before the input type: it would undo the password dots
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        input.setHint(R.string.unlock_hint);
+        FrameLayout box = new FrameLayout(requireContext());
+        int pad = Math.round(24 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad / 3, pad, 0);
+        box.addView(input);
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.unlock_title)
+                .setMessage(R.string.unlock_message)
+                .setView(box)
+                .setPositiveButton(R.string.unlock, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        Runnable check = () -> {
+            if (Settings.passwordMatches(input.getText().toString(), password)) {
+                dialog.dismiss();
+                onUnlocked.run();
+            } else {
+                input.setError(getString(R.string.unlock_wrong));
+                input.selectAll();
+            }
+        };
+        input.setOnEditorActionListener((v, actionId, event) -> {
+            check.run();
+            return true;
+        });
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> check.run());
+            input.requestFocus();
+        });
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        }
+        dialog.show();
+    }
+
+    /** The colour is the whole app's accent, so the screen is rebuilt in the new theme. */
+    private void setMarkerColor(String id) {
+        if (id.equals(store().settings().markerColor)) return;
+        store().updateSettings(x -> x.markerColor = id);
+        requireActivity().recreate();
     }
 
     private void renderCustomTags(int groupId, TagKind kind, Settings s) {
@@ -254,6 +389,7 @@ public class SettingsFragment extends StoreFragment {
         // Keep this phone's lock setting: a backup from another phone shouldn't lock or unlock this one.
         data.settings.lockEnabled = store().settings().lockEnabled;
         String oldLanguage = store().settings().language;
+        String oldColor = store().settings().markerColor;
         store().replaceAll(data.entries, data.settings);
         recheckReminder();
 
@@ -263,6 +399,7 @@ public class SettingsFragment extends StoreFragment {
                 .setPositiveButton(android.R.string.ok, null)
                 .setOnDismissListener(d -> {
                     if (!oldLanguage.equals(data.settings.language)) LocaleHelper.apply(data.settings.language);
+                    else if (!oldColor.equals(data.settings.markerColor)) requireActivity().recreate();
                 })
                 .show();
     }
@@ -288,9 +425,11 @@ public class SettingsFragment extends StoreFragment {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.delete, (d, w) -> {
                     String oldLanguage = store().settings().language;
+                    String oldColor = store().settings().markerColor;
                     store().deleteAll();
                     recheckReminder();
                     if (!Settings.LANGUAGE_SYSTEM.equals(oldLanguage)) LocaleHelper.apply(Settings.LANGUAGE_SYSTEM);
+                    else if (!oldColor.equals(store().settings().markerColor)) requireActivity().recreate();
                 })
                 .show();
     }
