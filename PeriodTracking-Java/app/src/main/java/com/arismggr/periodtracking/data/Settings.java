@@ -1,5 +1,7 @@
 package com.arismggr.periodtracking.data;
 
+import com.arismggr.periodtracking.BuildConfig;
+
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -55,13 +57,12 @@ public final class Settings {
     public boolean catUnlocked = false;
 
     /**
-     * SHA-256 (lower-case hex) of the passwords for the locked appearance options, so the
-     * passwords themselves are not in the source. Typed text is trimmed and lower-cased first.
+     * SHA-256 (hex) of the passwords for the locked appearance options. The build reads them from
+     * the untracked local.properties; empty means no password is needed. Typed text is trimmed and
+     * lower-cased first.
      */
-    public static final String HEART_PASSWORD =
-            "851cfc3d60d379af774e1e92dbd0648dd2f512ef1894ccd182ec5e05239b6f50";
-    public static final String CAT_PASSWORD =
-            "7db9fb780c3486879b3e7bdb2149abd60dd50d357407fcbe04a9fc8de626d635";
+    public static final String HEART_PASSWORD = BuildConfig.UNLOCK_HEART_SHA256;
+    public static final String CAT_PASSWORD = BuildConfig.UNLOCK_CAT_SHA256;
 
     /** True if {@code typed} (ignoring case and surrounding spaces) hashes to {@code passwordHash}. */
     public static boolean passwordMatches(String typed, String passwordHash) {

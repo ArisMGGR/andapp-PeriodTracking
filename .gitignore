@@ -30,11 +30,9 @@ PeriodTracking-Java/app/debug/
 
 # ---------------------------------------------------------------------------
 # Local audit reports (code-check plugin) and Claude local settings
+# Unit tests live in PeriodTracking-Java/app/src/test/ and are not affected.
 # ---------------------------------------------------------------------------
-tests/FINDINGS.md
-tests/LOG.md
-tests/VERIFY.md
-tests/PASSES.md
+/tests/
 .claude/settings.local.json
 CLAUDE.local.md
 

@@ -126,9 +126,8 @@ public class BackupTest {
     }
 
     @Test
-    public void storedPasswordsAreSha256Hex() {
-        assertTrue(Settings.HEART_PASSWORD.matches("[0-9a-f]{64}"));
-        assertTrue(Settings.CAT_PASSWORD.matches("[0-9a-f]{64}"));
-        assertFalse(Settings.HEART_PASSWORD.equals(Settings.CAT_PASSWORD));
+    public void storedPasswordsAreSha256HexOrNotSet() {
+        assertTrue(Settings.HEART_PASSWORD.matches("([0-9a-fA-F]{64})?"));
+        assertTrue(Settings.CAT_PASSWORD.matches("([0-9a-fA-F]{64})?"));
     }
 }

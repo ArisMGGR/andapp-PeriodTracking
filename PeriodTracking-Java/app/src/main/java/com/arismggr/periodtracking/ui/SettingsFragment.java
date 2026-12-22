@@ -221,8 +221,15 @@ public class SettingsFragment extends StoreFragment {
         return locked ? name + " 🔒" : name;
     }
 
-    /** Asks for an unlock password; runs {@code onUnlocked} once it is right. */
+    /**
+     * Asks for an unlock password; runs {@code onUnlocked} once it is right, or straight away if
+     * this build has no password set.
+     */
     private void askPassword(String password, Runnable onUnlocked) {
+        if (password.isEmpty()) {
+            onUnlocked.run();
+            return;
+        }
         EditText input = new EditText(requireContext());
         input.setSingleLine(true); // before the input type: it would undo the password dots
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);

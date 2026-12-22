@@ -2,6 +2,20 @@ plugins {
     id 'com.android.application'
 }
 
+// Unlock password hashes stay out of the source: they come from the untracked local.properties.
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def unlockHash = { String key ->
+    def value = localProperties.getProperty(key, '').trim()
+    if (!value.isEmpty() && !(value ==~ /[0-9a-fA-F]{64}/)) {
+        throw new GradleException("$key in local.properties must be a SHA-256 in hex (64 characters)")
+    }
+    return "\"$value\""
+}
+
 android {
     namespace 'com.arismggr.periodtracking'
     compileSdk 36
@@ -12,6 +26,13 @@ android {
         targetSdk 36
         versionCode 1
         versionName '1.0.0'
+
+        buildConfigField 'String', 'UNLOCK_HEART_SHA256', unlockHash('unlock.heart.sha256')
+        buildConfigField 'String', 'UNLOCK_CAT_SHA256', unlockHash('unlock.cat.sha256')
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {
