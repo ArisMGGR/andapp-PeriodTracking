@@ -6,7 +6,6 @@ import android.graphics.Matrix;
 import android.graphics.Path;
 
 import androidx.annotation.DrawableRes;
-import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.StyleRes;
 import androidx.core.graphics.PathParser;
@@ -184,8 +183,7 @@ public final class Appearance {
 
     /**
      * A character that greets the user on the home page. To add one: put its picture in
-     * res/drawable-nodpi, add its id to {@link Settings#CHARACTERS}, and add a case here with
-     * where its mouth and head are on the picture (for feeding on the home page).
+     * res/drawable-nodpi, add its id to {@link Settings#CHARACTERS}, and add a case here.
      */
     static final class Character {
         @StringRes final int name;
@@ -193,43 +191,20 @@ public final class Appearance {
         @DrawableRes final int picture;
         /** Said before the greeting, such as "Meow!"; 0 for none. */
         @StringRes final int sound;
-        /** Centre of the drawn mouth, as fractions of the picture's width and height. */
-        final float mouthX;
-        final float mouthY;
-        /** The head (where dropped food counts), as fractions: left, top, right, bottom. */
-        final float[] head;
-        /** Shown while asleep; 0 to keep {@link #picture}. */
-        @DrawableRes final int sleeping;
-        /** The same character drawn hungry (with its own mouth and head), or null. */
-        @Nullable final Character hungry;
 
-        Character(int name, int picture, int sound, float mouthX, float mouthY, float[] head) {
-            this(name, picture, sound, mouthX, mouthY, head, 0, null);
-        }
-
-        Character(int name, int picture, int sound, float mouthX, float mouthY, float[] head,
-                  int sleeping, @Nullable Character hungry) {
+        Character(int name, int picture, int sound) {
             this.name = name;
             this.picture = picture;
             this.sound = sound;
-            this.mouthX = mouthX;
-            this.mouthY = mouthY;
-            this.head = head;
-            this.sleeping = sleeping;
-            this.hungry = hungry;
         }
     }
 
     static Character character(String id) {
         switch (id) {
             case "black_cat":
-                Character crying = new Character(R.string.character_black_cat, R.drawable.character_black_cat_crying,
-                        R.string.character_black_cat_sound, 0.418f, 0.537f, new float[] {0.03f, 0.02f, 0.95f, 0.62f});
-                return new Character(R.string.character_black_cat, R.drawable.character_black_cat, R.string.character_black_cat_sound,
-                        0.408f, 0.495f, new float[] {0.03f, 0.02f, 0.90f, 0.64f},
-                        R.drawable.character_black_cat_sleeping, crying);
+                return new Character(R.string.character_black_cat, R.drawable.character_black_cat, R.string.character_black_cat_sound);
             default:
-                return new Character(R.string.character_none, 0, 0, 0f, 0f, new float[4]);
+                return new Character(R.string.character_none, 0, 0);
         }
     }
 }

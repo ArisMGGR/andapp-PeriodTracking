@@ -12,6 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/bg"
+        app:navigationContentDescription="@string/back"
         app:navigationIcon="?attr/homeAsUpIndicator"
         app:titleTextAppearance="@style/TextAppearance.Material3.TitleMedium"
         app:titleTextColor="@color/text" />

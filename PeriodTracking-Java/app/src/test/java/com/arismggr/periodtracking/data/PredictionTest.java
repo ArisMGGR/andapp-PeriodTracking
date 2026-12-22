@@ -103,6 +103,25 @@ public class PredictionTest {
         Prediction p = Prediction.predict(logPeriods(5, "2026-09-01", "2026-09-29"), "2026-11-01");
         // Expected 2026-10-27, now 5 days late.
         assertEquals("2026-11-01", p.nextStart);
+        assertEquals(5, p.daysLate);
+    }
+
+    @Test
+    public void aPeriodLoggedOnAFutureDateIsTheNextPeriod() {
+        Prediction p = Prediction.predict(logPeriods(5, "2026-09-01", "2026-09-29", "2026-10-25"), "2026-10-10");
+        assertEquals("2026-10-25", p.nextStart);
+        assertEquals("2026-09-29", p.current.start);
+        assertEquals(12, p.cycleDay("2026-10-10"));
+        assertTrue(p.predictedDays.contains("2026-11-21")); // 27 days after the logged one
+
+        // Overdue (expected 2026-10-27), but one is logged two days ahead: not late, count down to it.
+        Prediction overdue = Prediction.predict(logPeriods(5, "2026-09-01", "2026-09-29", "2026-11-03"), "2026-11-01");
+        assertEquals("2026-11-03", overdue.nextStart);
+        assertEquals(0, overdue.daysLate);
+
+        Prediction onlyFuture = Prediction.predict(logPeriods(5, "2026-11-10"), "2026-11-01");
+        assertEquals("2026-11-10", onlyFuture.nextStart);
+        assertNull(onlyFuture.current);
     }
 
     @Test

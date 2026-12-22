@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 
 import com.arismggr.periodtracking.R;
+import com.arismggr.periodtracking.data.AppStore;
 import com.arismggr.periodtracking.data.Backup;
 import com.arismggr.periodtracking.data.Dates;
 import com.arismggr.periodtracking.data.Settings;
@@ -160,7 +161,7 @@ public class SettingsFragment extends StoreFragment {
                         x.character = id;
                     }));
                 } else {
-                    store().updateSettings(x -> x.character = id);
+                    pick(x -> x.character = id);
                 }
             });
             characters.addView(chip);
@@ -203,11 +204,17 @@ public class SettingsFragment extends StoreFragment {
                         x.markerShape = id;
                     }));
                 } else {
-                    store().updateSettings(x -> x.markerShape = id);
+                    pick(x -> x.markerShape = id);
                 }
             });
             shapes.addView(chip);
         }
+    }
+
+    /** Saves a chip's pick and redraws the chips: tapping the one already picked would otherwise uncheck it. */
+    private void pick(AppStore.SettingsEditor editor) {
+        store().updateSettings(editor);
+        refresh();
     }
 
     private static String lockLabel(String name, boolean locked) {
@@ -256,7 +263,10 @@ public class SettingsFragment extends StoreFragment {
 
     /** The colour is the whole app's accent, so the screen is rebuilt in the new theme. */
     private void setMarkerColor(String id) {
-        if (id.equals(store().settings().markerColor)) return;
+        if (id.equals(store().settings().markerColor)) {
+            refresh(); // the tap unchecked the chip
+            return;
+        }
         store().updateSettings(x -> x.markerColor = id);
         requireActivity().recreate();
     }
@@ -338,7 +348,7 @@ public class SettingsFragment extends StoreFragment {
     // ----- Language -----
 
     private void setLanguage(String language) {
-        store().updateSettings(s -> s.language = language);
+        pick(s -> s.language = language);
         LocaleHelper.apply(language); // recreates the screen in the new language
     }
 

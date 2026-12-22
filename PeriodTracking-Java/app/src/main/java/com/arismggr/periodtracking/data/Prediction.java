@@ -44,8 +44,14 @@ public final class Prediction {
     public int avgPeriod;
     /** No cycle of 15-60 days logged yet: the default cycle length is used. */
     public boolean usingDefaults;
-    /** Null when there is nothing to predict from. */
+    /** The latest logged period that has started by today, or null. */
+    public Period current;
+    /** Start of the next period: one already logged on a future date, or the predicted one. Null when there is neither. */
     public String nextStart;
+    /** Days since the period was expected, or 0 when it is not late. */
+    public int daysLate;
+    /** Start of the first period that is predicted, not logged. Null when there is nothing to predict from. */
+    private String predictedStart;
     public Set<String> predictedDays = new HashSet<>();
     public Set<String> fertileDays = new HashSet<>();
     public Set<String> ovulationDays = new HashSet<>();
@@ -57,9 +63,9 @@ public final class Prediction {
      */
     public int cycleDay(String date) {
         if (periods.isEmpty()) return 0;
-        // From the predicted next period on, the predicted cycles repeat every avgCycle days.
-        if (nextStart != null && Dates.diffDays(nextStart, date) >= 0) {
-            return Dates.diffDays(nextStart, date) % avgCycle + 1;
+        // From the first predicted period on, the predicted cycles repeat every avgCycle days.
+        if (predictedStart != null && Dates.diffDays(predictedStart, date) >= 0) {
+            return Dates.diffDays(predictedStart, date) % avgCycle + 1;
         }
         // Otherwise count from the latest logged period that started on or before the date.
         for (int i = periods.size() - 1; i >= 0; i--) {
@@ -117,21 +123,29 @@ public final class Prediction {
 
         Period lastPeriod = p.periods.isEmpty() ? null : p.periods.get(p.periods.size() - 1);
         if (lastPeriod != null) {
-            String nextStart = Dates.addDays(lastPeriod.start, p.avgCycle);
+            String upcoming = null; // the first period logged on a future date
+            for (Period period : p.periods) {
+                if (Dates.diffDays(period.start, today) >= 0) p.current = period;
+                else if (upcoming == null) upcoming = period.start;
+            }
+
+            String predictedStart = Dates.addDays(lastPeriod.start, p.avgCycle);
             // If the predicted day has already passed with no period logged, the period is late:
             // keep predicting from today rather than showing a date in the past.
-            int lateBy = Dates.diffDays(nextStart, today);
+            int lateBy = Dates.diffDays(predictedStart, today);
             if (lateBy > MAX_CYCLE) {
-                nextStart = null; // logging stopped long ago: no meaningful prediction
+                predictedStart = null; // logging stopped long ago: no meaningful prediction
             } else if (lateBy > 0) {
-                nextStart = today;
+                predictedStart = today;
+                p.daysLate = lateBy;
             }
-            p.nextStart = nextStart;
+            p.predictedStart = predictedStart;
+            p.nextStart = upcoming != null ? upcoming : predictedStart;
 
             // Each predicted period gets its period days and, before it, the fertile window of that cycle.
             List<String> cycleStarts = new ArrayList<>();
-            if (nextStart != null) {
-                for (int i = 0; i < CYCLES_TO_PREDICT; i++) cycleStarts.add(Dates.addDays(nextStart, i * p.avgCycle));
+            if (predictedStart != null) {
+                for (int i = 0; i < CYCLES_TO_PREDICT; i++) cycleStarts.add(Dates.addDays(predictedStart, i * p.avgCycle));
             }
             for (String start : cycleStarts) {
                 for (int d = 0; d < p.avgPeriod; d++) p.predictedDays.add(Dates.addDays(start, d));

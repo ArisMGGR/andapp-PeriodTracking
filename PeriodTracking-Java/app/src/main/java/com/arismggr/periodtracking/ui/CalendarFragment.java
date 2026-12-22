@@ -127,13 +127,12 @@ public class CalendarFragment extends StoreFragment {
     }
 
     private String statusText(Prediction p, String today) {
-        Prediction.Period last = p.periods.isEmpty() ? null : p.periods.get(p.periods.size() - 1);
-        if (last != null && Dates.diffDays(last.start, today) >= 0 && Dates.diffDays(last.end, today) <= 0) {
+        Prediction.Period last = p.current;
+        if (last != null && Dates.diffDays(last.end, today) <= 0) {
             return getString(R.string.period_day, Dates.diffDays(last.start, today) + 1);
         }
-        if (last == null || p.nextStart == null) return getString(R.string.no_data);
-        int lateBy = Dates.diffDays(Dates.addDays(last.start, p.avgCycle), today);
-        if (lateBy > 0) return getResources().getQuantityString(R.plurals.period_late, lateBy, lateBy);
+        if (p.nextStart == null) return getString(R.string.no_data);
+        if (p.daysLate > 0) return getResources().getQuantityString(R.plurals.period_late, p.daysLate, p.daysLate);
         int daysLeft = Dates.diffDays(today, p.nextStart);
         if (daysLeft == 0) return getString(R.string.next_period_today);
         if (daysLeft == 1) return getString(R.string.next_period_tomorrow);

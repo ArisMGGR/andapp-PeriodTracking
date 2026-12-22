@@ -30,6 +30,7 @@ public final class AppLock {
     private static boolean unlocked;
     private static int startedActivities;
     private static long backgroundSince = -1;
+    private static int timesReopened;
 
     private AppLock() {}
 
@@ -41,6 +42,7 @@ public final class AppLock {
                 if (startedActivities++ == 0 && backgroundSince >= 0) {
                     if (SystemClock.elapsedRealtime() - backgroundSince >= RELOCK_AFTER_MS) unlocked = false;
                     backgroundSince = -1;
+                    timesReopened++;
                 }
             }
 
@@ -66,6 +68,11 @@ public final class AppLock {
             @Override
             public void onActivityDestroyed(@NonNull Activity activity) {}
         });
+    }
+
+    /** How often the app has come back from the background since it was started. */
+    static int timesReopened() {
+        return timesReopened;
     }
 
     static boolean needsUnlock(Context context) {

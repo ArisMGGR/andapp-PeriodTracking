@@ -85,6 +85,7 @@
     <string name="mood">Mood</string>
     <string name="note">Note</string>
     <string name="note_placeholder">Write anything about this day…</string>
+    <string name="back">Back</string>
     <string name="clear_day">Clear day</string>
     <string name="clear_day_confirm">Remove everything logged for this day?</string>
     <string name="cancel">Cancel</string>
@@ -205,19 +206,35 @@
     <string name="character_black_cat">Black cat</string>
     <string name="character_black_cat_sound">Meow!</string>
 
-    <!-- Feeding the character on the home page -->
-    <string-array name="feed_lines">
-        <item>Yum!</item>
-        <item>Delicious!</item>
-        <item>Thank you!</item>
-        <item>Mmm, tasty!</item>
-        <item>More please!</item>
+    <!-- What the character says after the greeting; each list needs at least two lines -->
+    <string-array name="morning_lines">
+        <item>Hope you slept well.</item>
+        <item>Take it slow, the day can wait a minute.</item>
+        <item>I saved you a sunny spot.</item>
+        <item>Be kind to yourself today.</item>
+        <item>My plans today: nap, snack, nap.</item>
+        <item>How do cats start the day? With a purr-fect stretch!</item>
+        <item>You\'ve got this. I\'ll supervise from the sofa.</item>
     </string-array>
-    <string name="food_fish">Fish</string>
-    <string name="food_milk">Milk</string>
-    <string name="food_chicken">Chicken</string>
-    <string name="food_cupcake">Cupcake</string>
-    <string name="feed_with">Feed: %1$s</string>
+    <string-array name="afternoon_lines">
+        <item>Remember to drink some water.</item>
+        <item>Hope your day is going well.</item>
+        <item>Time for a stretch. I\'m an expert.</item>
+        <item>You\'re doing great.</item>
+        <item>I was busy all day. Those naps don\'t nap themselves.</item>
+        <item>What\'s a cat\'s favourite colour? Purr-ple!</item>
+        <item>Take a little break, you\'ve earned it.</item>
+    </string-array>
+    <string-array name="evening_lines">
+        <item>Time to rest a little.</item>
+        <item>Is it blanket time yet?</item>
+        <item>You did well today.</item>
+        <item>Get cosy, I\'ll keep you company.</item>
+        <item>Why don\'t cats play cards in the jungle? Too many cheetahs!</item>
+        <item>I knocked nothing off the table today. Almost.</item>
+        <item>Sweet dreams, when you get there.</item>
+    </string-array>
+
     <string name="marker_color">Colour</string>
     <string name="marker_shape">Period marker</string>
     <string name="color_red">Red</string>
@@ -236,13 +253,4 @@
     <string name="unlock_message">Enter the password to unlock this.</string>
     <string name="unlock_hint">Password</string>
     <string name="unlock_wrong">Wrong password</string>
-
-    <!-- The character's needs on the home page -->
-    <string name="pet_food">Food: %1$d%%</string>
-    <string name="pet_energy">Sleep: %1$d%%</string>
-    <string name="pet_sleep">Sleep</string>
-    <string name="pet_wake">Wake up</string>
-    <string name="pet_hungry">I\'m hungry!</string>
-    <string name="pet_sleepy">I\'m sleepy…</string>
-    <string name="pet_asleep">Zzz…</string>
 </resources>

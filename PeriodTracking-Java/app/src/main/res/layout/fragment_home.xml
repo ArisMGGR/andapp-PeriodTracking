@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-<ScrollView
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
@@ -38,88 +34,14 @@
                 android:textColor="@color/text"
                 android:textSize="@dimen/font_title" />
 
-            <!-- The character's food and sleep bars, the character, and a tray of foods on its right
-                 that can be dragged onto it. -->
-            <LinearLayout
+            <ImageView
+                android:id="@+id/character"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="200dp"
                 android:layout_marginTop="@dimen/space_sm"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:id="@+id/pet_bars"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/space_sm"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/space_sm"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:importantForAccessibility="no"
-                            android:text="🍗"
-                            android:textSize="16sp" />
-
-                        <com.arismggr.periodtracking.ui.PetBar
-                            android:id="@+id/food_bar"
-                            android:layout_width="12dp"
-                            android:layout_height="150dp"
-                            android:layout_marginTop="@dimen/space_xs" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/space_sm"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:importantForAccessibility="no"
-                            android:text="💤"
-                            android:textSize="16sp" />
-
-                        <com.arismggr.periodtracking.ui.PetBar
-                            android:id="@+id/sleep_bar"
-                            android:layout_width="12dp"
-                            android:layout_height="150dp"
-                            android:layout_marginTop="@dimen/space_xs" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <ImageView
-                    android:id="@+id/character"
-                    android:layout_width="wrap_content"
-                    android:layout_height="200dp"
-                    android:adjustViewBounds="true"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitCenter" />
-
-                <LinearLayout
-                    android:id="@+id/food_tray"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/space_md"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical" />
-            </LinearLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/sleep_button"
-                style="@style/Widget.PeriodTracking.Button.Outlined"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_sm" />
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter" />
         </LinearLayout>
 
         <TextView
@@ -167,10 +89,3 @@
             android:textSize="@dimen/font_body" />
     </LinearLayout>
 </ScrollView>
-
-<!-- Draws the mouth, the dragged food and the hearts over everything above. -->
-<com.arismggr.periodtracking.ui.FeedingOverlay
-    android:id="@+id/feeding_overlay"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent" />
-</FrameLayout>

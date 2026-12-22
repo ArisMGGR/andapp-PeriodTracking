@@ -85,6 +85,9 @@ public class DayActivity extends LockableActivity {
     @Override
     protected void onPause() {
         super.onPause();
+        // A tag still being typed is submitted when its field loses focus, which leaving the screen does not do.
+        View focused = getCurrentFocus();
+        if (isFinishing() && focused != null) focused.clearFocus();
         if (entry != null) store.saveEntry(entry);
     }
 

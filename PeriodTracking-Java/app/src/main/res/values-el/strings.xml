@@ -83,6 +83,7 @@
     <string name="mood">Διάθεση</string>
     <string name="note">Σημείωση</string>
     <string name="note_placeholder">Γράψτε ό,τι θέλετε για αυτή την ημέρα…</string>
+    <string name="back">Πίσω</string>
     <string name="clear_day">Καθαρισμός ημέρας</string>
     <string name="clear_day_confirm">Να αφαιρεθούν όλα όσα καταγράφηκαν για αυτή την ημέρα;</string>
     <string name="cancel">Άκυρο</string>
@@ -197,19 +198,35 @@
     <string name="character_black_cat">Μαύρη γάτα</string>
     <string name="character_black_cat_sound">Νιάου!</string>
 
-    <!-- Feeding the character on the home page -->
-    <string-array name="feed_lines">
-        <item>Νιαμ!</item>
-        <item>Πεντανόστιμο!</item>
-        <item>Ευχαριστώ!</item>
-        <item>Μμμ, τέλειο!</item>
-        <item>Κι άλλο!</item>
+    <!-- What the character says after the greeting; each list needs at least two lines -->
+    <string-array name="morning_lines">
+        <item>Ελπίζω να κοιμήθηκες καλά.</item>
+        <item>Με την ησυχία σου, η μέρα μπορεί να περιμένει.</item>
+        <item>Σου κράτησα μια θέση στον ήλιο.</item>
+        <item>Να προσέχεις τον εαυτό σου σήμερα.</item>
+        <item>Το πρόγραμμά μου: ύπνος, σνακ, ύπνος.</item>
+        <item>Ξύπνησα νωρίς για να προλάβω τον πρώτο υπνάκο.</item>
+        <item>Θα τα καταφέρεις. Εγώ θα επιβλέπω από τον καναπέ.</item>
     </string-array>
-    <string name="food_fish">Ψάρι</string>
-    <string name="food_milk">Γάλα</string>
-    <string name="food_chicken">Κοτόπουλο</string>
-    <string name="food_cupcake">Κεκάκι</string>
-    <string name="feed_with">Τάισμα: %1$s</string>
+    <string-array name="afternoon_lines">
+        <item>Μην ξεχνάς να πίνεις νερό.</item>
+        <item>Ελπίζω η μέρα σου να πηγαίνει καλά.</item>
+        <item>Ώρα για τέντωμα. Είμαι ειδική σε αυτό.</item>
+        <item>Τα πας περίφημα.</item>
+        <item>Είχα πολλή δουλειά σήμερα: τρεις ύπνους στη σειρά.</item>
+        <item>Κάθισα πάνω στο πληκτρολόγιο. Παρακαλώ για τη βοήθεια.</item>
+        <item>Κάνε ένα διάλειμμα, το αξίζεις.</item>
+    </string-array>
+    <string-array name="evening_lines">
+        <item>Ώρα για λίγη ξεκούραση.</item>
+        <item>Ήρθε η ώρα της κουβέρτας;</item>
+        <item>Τα πήγες καλά σήμερα.</item>
+        <item>Βολέψου, θα σου κάνω παρέα.</item>
+        <item>Έχω εφτά ζωές και τις περνάω όλες στον καναπέ.</item>
+        <item>Σήμερα δεν έριξα τίποτα από το τραπέζι. Σχεδόν.</item>
+        <item>Όνειρα γλυκά, όταν έρθει η ώρα.</item>
+    </string-array>
+
     <string name="marker_color">Χρώμα</string>
     <string name="marker_shape">Σύμβολο περιόδου</string>
     <string name="color_red">Κόκκινο</string>
@@ -228,13 +245,4 @@
     <string name="unlock_message">Γράψε τον κωδικό για να το ξεκλειδώσεις.</string>
     <string name="unlock_hint">Κωδικός</string>
     <string name="unlock_wrong">Λάθος κωδικός</string>
-
-    <!-- The character's needs on the home page -->
-    <string name="pet_food">Φαγητό: %1$d%%</string>
-    <string name="pet_energy">Ύπνος: %1$d%%</string>
-    <string name="pet_sleep">Ύπνος</string>
-    <string name="pet_wake">Ξύπνα</string>
-    <string name="pet_hungry">Πεινάω!</string>
-    <string name="pet_sleepy">Νυστάζω…</string>
-    <string name="pet_asleep">Ζζζ…</string>
 </resources>
